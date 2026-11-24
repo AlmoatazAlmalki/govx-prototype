@@ -1,0 +1,1169 @@
+<title>نموذج GOVX الأولي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<style>
+/* Layout: the existing service (slate phone frame) and the GOVX layer (green console) side by side, joined by the journey spine. Amber = measure, indigo = predict, green = intervene. */
+:root{
+  --bg:#F1F5F3; --surface:#FFFFFF; --surface-2:#E7EEEA; --ink:#0F1F1A; --ink-2:#52645D; --line:#D0DBD6;
+  --accent:#0A6A4D; --accent-ink:#FFFFFF; --accent-soft:#DAEFE5;
+  --service:#34424F; --service-ink:#F2F5F7; --service-soft:#E5E9ED;
+  --measure:#995C08; --measure-soft:#F6E7CF;
+  --predict:#4345A6; --predict-soft:#E2E2F6;
+  --good:#1B7646; --good-soft:#DCF0E3; --warn:#A35F00; --warn-soft:#F7E8CF; --bad:#B0372B; --bad-soft:#F7DEDA;
+  --g-a:#66778A; --g-b:#2B7A99;
+  --shadow:0 1px 2px rgba(15,31,26,.06),0 10px 28px rgba(15,31,26,.07);
+  --font-display:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --font-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C1411; --surface:#131E1A; --surface-2:#1A2823; --ink:#E4EDE9; --ink-2:#9AAFA7; --line:#283832;
+  --accent:#3DBE8C; --accent-ink:#04140D; --accent-soft:#12372A;
+  --service:#3B4A58; --service-ink:#EEF2F5; --service-soft:#1E2830;
+  --measure:#E0A146; --measure-soft:#382A13;
+  --predict:#A3A5F6; --predict-soft:#24254A;
+  --good:#4CC488; --good-soft:#123425; --warn:#E6A63A; --warn-soft:#3A2B10; --bad:#F27466; --bad-soft:#3F1C18;
+  --g-a:#93A4B6; --g-b:#62BEDF;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.28);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0C1411; --surface:#131E1A; --surface-2:#1A2823; --ink:#E4EDE9; --ink-2:#9AAFA7; --line:#283832;
+  --accent:#3DBE8C; --accent-ink:#04140D; --accent-soft:#12372A;
+  --service:#3B4A58; --service-ink:#EEF2F5; --service-soft:#1E2830;
+  --measure:#E0A146; --measure-soft:#382A13;
+  --predict:#A3A5F6; --predict-soft:#24254A;
+  --good:#4CC488; --good-soft:#123425; --warn:#E6A63A; --warn-soft:#3A2B10; --bad:#F27466; --bad-soft:#3F1C18;
+  --g-a:#93A4B6; --g-b:#62BEDF;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.28);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.65}
+.app{min-height:100%}
+.wrap{max-width:1340px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;line-height:1.3}
+p{margin:0}
+.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;unicode-bidi:isolate;direction:ltr;display:inline-block;white-space:nowrap}
+.muted{color:var(--ink-2)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* header */
+.hero{background:var(--surface);border-bottom:1px solid var(--line)}
+.hero-in{padding-block:28px 22px;display:grid;gap:14px}
+.brandrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.logo{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:.06em;background:var(--accent);color:var(--accent-ink);padding:2px 12px;border-radius:8px}
+.brand-sub{font-family:var(--font-mono);font-size:12px;color:var(--ink-2);letter-spacing:.02em}
+.synth{font-size:12.5px;font-weight:600;color:var(--warn);background:var(--warn-soft);padding:3px 10px;border-radius:999px}
+.hero h1{font-size:clamp(22px,3.1vw,34px);font-weight:700;max-width:30ch}
+.lede{color:var(--ink-2);max-width:78ch;font-size:15.5px}
+.stages{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.stage{--c:var(--accent);--cs:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:center;background:var(--surface);transition:background .25s,border-color .25s}
+.stage[data-s="measure"]{--c:var(--measure);--cs:var(--measure-soft)}
+.stage[data-s="predict"]{--c:var(--predict);--cs:var(--predict-soft)}
+.stage[data-s="observe"]{--c:var(--service);--cs:var(--service-soft)}
+.stage .n{grid-row:span 2;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-size:12px;font-weight:600;border:1.5px solid var(--line);color:var(--ink-2)}
+.stage b{font-weight:600;font-size:14px}
+.stage small{font-family:var(--font-mono);font-size:11px;color:var(--ink-2)}
+.stage.on{background:var(--cs);border-color:var(--c)}
+.stage.on .n{background:var(--c);border-color:var(--c);color:var(--surface)}
+.stage[data-s="observe"].on .n{color:var(--service-ink)}
+
+/* controls */
+.controls{padding-block:22px 6px;display:grid;gap:14px}
+.ctl-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.ctl-h h2{font-size:18px}
+.ctl-h p{color:var(--ink-2);font-size:14px}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.persona{text-align:start;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:12px 14px;cursor:pointer;display:grid;gap:6px;transition:border-color .2s,background .2s}
+.persona:hover{border-color:var(--ink-2)}
+.persona[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.persona .pn{font-family:var(--font-display);font-weight:600;font-size:17px}
+.persona .pr{color:var(--ink-2);font-size:13.5px;margin-inline-start:6px;font-family:var(--font-body);font-weight:500}
+.traits{display:flex;flex-wrap:wrap;gap:5px}
+.traits span{font-size:12px;background:var(--surface-2);border-radius:999px;padding:1px 9px;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.btn{border-radius:9px;padding:9px 16px;font-weight:600;font-size:14.5px;cursor:pointer;border:1.5px solid transparent;line-height:1.3}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-line{background:var(--surface);border-color:var(--line)}
+.btn-line:hover{border-color:var(--ink-2)}
+.btn-ghost{background:transparent;border-color:var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed;filter:none}
+.status{flex:1 1 320px;min-width:0;font-size:14px;color:var(--ink);background:var(--surface);border:1px dashed var(--line);border-radius:9px;padding:8px 12px}
+.status.wait{border-style:solid;border-color:var(--warn);background:var(--warn-soft)}
+
+/* main grid */
+.grid{display:grid;gap:20px;padding-block:18px 8px;align-items:start;grid-template-columns:minmax(230px,270px) minmax(300px,370px) minmax(0,1fr);grid-template-areas:"journey service layer"}
+.col{min-width:0;display:grid;gap:12px}
+.col-journey{grid-area:journey}.col-service{grid-area:service}.col-layer{grid-area:layer}
+.col-h{display:grid;gap:2px}
+.col-h h2{font-size:17px}
+.col-h span{font-size:12.5px;color:var(--ink-2)}
+.layer-h h2{color:var(--accent)}
+
+/* journey */
+.jlist{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.jn{display:grid;grid-template-columns:30px 1fr;gap:10px;position:relative;padding-bottom:12px}
+.jn::before{content:"";position:absolute;inset-inline-start:14px;top:30px;bottom:0;width:2px;background:var(--line)}
+.jn:last-child::before{display:none}
+.jn-dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:600;border:2px solid var(--line);background:var(--surface);color:var(--ink-2);position:relative;z-index:1}
+.jn.is-done .jn-dot{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.jn.is-done::before{background:var(--accent)}
+.jn.is-current .jn-dot{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.jn-body{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:6px;min-width:0}
+.jn.is-current .jn-body{border-color:var(--accent)}
+.jn-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.jn-head strong{font-weight:600;font-size:14px}
+.jchip{font-size:11px;color:var(--ink-2);white-space:nowrap}
+.jn.is-done .jchip{color:var(--good)}
+.jn.is-current .jchip{color:var(--accent);font-weight:600}
+.jn-meta{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:11.5px;border-radius:6px;padding:1px 7px;background:var(--surface-2)}
+.tag-p{background:var(--predict-soft);color:var(--predict)}
+.tag-p.hi{background:var(--predict);color:var(--surface)}
+.tag-iv{background:var(--accent-soft);color:var(--accent)}
+.tag-iv.declined{background:var(--surface-2);color:var(--ink-2);text-decoration:line-through}
+.jbars{display:grid;gap:3px}
+.jbar{display:grid;grid-template-columns:64px 1fr 26px;align-items:center;gap:6px;font-size:11px;color:var(--ink-2)}
+.jbar i{height:6px;border-radius:3px;background:var(--surface-2);position:relative;overflow:hidden}
+.jbar i::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--w);background:var(--measure);border-radius:3px}
+.jbar i.ghost::after{background:var(--ink-2);opacity:.45}
+
+/* phone */
+.phone{max-width:370px;width:100%;margin-inline:auto;background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+.ph-bar{background:var(--service);color:var(--service-ink);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.ph-bar b{font-weight:600}
+.ph-bar em{font-style:normal;font-size:11px;opacity:.8;border:1px solid currentColor;border-radius:999px;padding:0 8px}
+.ph-in{padding:16px;display:grid;gap:12px}
+.pdots{display:flex;gap:5px}
+.pdots span{flex:1;height:4px;border-radius:2px;background:var(--service-soft)}
+.pdots span.ok{background:var(--service)}
+.pdots span.on{background:var(--accent)}
+.ph-step{font-size:12px;color:var(--ink-2)}
+.ph-in h3{font-size:18px}
+.frows{display:grid;gap:8px}
+.frow{border:1px solid var(--line);border-radius:9px;padding:7px 10px;display:grid;gap:1px}
+.flab{font-size:11.5px;color:var(--ink-2)}
+.fval{font-weight:500;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fflag{font-style:normal;font-size:11px;font-weight:600;border-radius:5px;padding:0 6px;background:var(--accent-soft);color:var(--accent)}
+.govx-box{border:1.5px solid var(--accent);background:var(--accent-soft);border-radius:11px;padding:10px 12px;display:grid;gap:8px}
+.govx-box .gx-h{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;color:var(--accent)}
+.govx-box .gx-h b{font-family:var(--font-display);background:var(--accent);color:var(--accent-ink);border-radius:5px;padding:0 6px;letter-spacing:.05em}
+.govx-box p{font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.decl{border:1px dashed var(--line);border-radius:11px;padding:10px 12px;font-size:13.5px;color:var(--ink-2)}
+.perr{display:grid;gap:4px}
+.perr p{background:var(--bad-soft);color:var(--bad);border-radius:8px;padding:6px 10px;font-size:13px}
+.pnote{display:grid;gap:4px}
+.pnote p{background:var(--surface-2);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--ink-2)}
+.ph-foot{border-top:1px solid var(--line);padding:10px 16px;font-size:12.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+/* panels */
+.panels{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel{--c:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:12px;align-content:start;min-width:0;transition:border-color .25s,box-shadow .25s}
+.panel[data-stage="measure"]{--c:var(--measure)}
+.panel[data-stage="predict"]{--c:var(--predict)}
+.panel[data-stage="observe"]{--c:var(--service)}
+/* grid children default to min-width:auto; without this a wide table stretches the panel instead of scrolling inside it */
+.panel > *{min-width:0}
+.panel.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.ph{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:.01em}
+.pdotc{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.cnt{margin-inline-start:auto;font-family:var(--font-mono);font-size:11.5px;background:var(--surface-2);border-radius:999px;padding:0 8px}
+.empty{color:var(--ink-2);font-size:14px}
+.panel[data-stage="observe"]{grid-column:1 / -1}
+
+/* gsfs */
+.gs-top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 16px}
+.gs-big{font-family:var(--font-display);font-size:44px;font-weight:700;line-height:1;color:var(--measure)}
+.gs-big small{font-size:15px;color:var(--ink-2);font-weight:500}
+.band{font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px}
+.band.low{background:var(--good-soft);color:var(--good)}
+.band.mid{background:var(--warn-soft);color:var(--warn)}
+.band.high{background:var(--bad-soft);color:var(--bad)}
+.gs-ref{font-size:13px;color:var(--ink-2)}
+.dims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.dim{display:grid;gap:3px;min-width:0}
+.dim-h{display:flex;justify-content:space-between;gap:6px;font-size:12.5px}
+.dim-h span{font-weight:500}
+.dim-bar{height:7px;border-radius:4px;background:var(--surface-2);position:relative}
+.dim-bar i{position:absolute;inset-block:0;inset-inline-start:0;width:var(--w);background:var(--measure);border-radius:4px}
+.dim-bar b{position:absolute;top:-3px;bottom:-3px;inset-inline-start:var(--x);width:2px;background:var(--ink);opacity:.55;border-radius:1px}
+.dim-f{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--ink-2)}
+.dim-f .en{font-family:var(--font-mono);font-size:10.5px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:14px;height:6px;border-radius:3px;background:var(--measure);vertical-align:middle;margin-inline-end:5px}
+.legend b{display:inline-block;width:2px;height:12px;background:var(--ink);opacity:.55;vertical-align:middle;margin-inline-end:5px}
+
+/* prediction */
+.pred-h{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:13px;color:var(--ink-2)}
+.pred-h strong{color:var(--ink);font-size:15px}
+.pred-n{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pred-n .num{font-size:34px;font-weight:600;color:var(--predict);line-height:1}
+.pred-n span:last-child{font-size:13px;font-weight:600}
+.pred-n .hi{color:var(--bad)}
+.pred-n .lo{color:var(--good)}
+.meter{height:10px;border-radius:5px;background:var(--surface-2);position:relative}
+.meter i{position:absolute;inset-block:0;inset-inline-start:0;width:var(--w);background:var(--predict);border-radius:5px;opacity:.85}
+.meter .thr{position:absolute;top:-4px;bottom:-4px;inset-inline-start:50%;width:2px;background:var(--ink)}
+.meter-l{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-2)}
+.ftype{font-size:13.5px;background:var(--predict-soft);border-radius:8px;padding:6px 10px}
+.factors{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.factors li{display:grid;grid-template-columns:minmax(0,1fr) 70px 48px;gap:8px;align-items:center;font-size:12.5px}
+.factors .fb{height:6px;border-radius:3px;background:var(--surface-2);position:relative}
+.factors .fb i{position:absolute;inset-block:0;inset-inline-start:0;width:var(--w);border-radius:3px;background:var(--bad)}
+.factors .down .fb i{background:var(--good)}
+.factors .num{font-size:12px;text-align:end}
+.factors .up .num{color:var(--bad)}
+.factors .down .num{color:var(--good)}
+.fnote{font-size:12px;color:var(--ink-2)}
+.formula{font-family:var(--font-mono);font-size:11.5px;unicode-bidi:isolate;white-space:nowrap}
+
+/* intervention */
+.iv-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.iv-h strong{font-family:var(--font-display);font-size:19px;font-weight:600}
+.iv-h small{font-family:var(--font-mono);font-size:12px;color:var(--ink-2)}
+.lv{font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.lv1{background:var(--good-soft);color:var(--good)}
+.lv2{background:var(--predict-soft);color:var(--predict)}
+.lv3{background:var(--warn-soft);color:var(--warn)}
+.lv4{background:var(--bad-soft);color:var(--bad)}
+.st{font-size:12px;font-weight:600;border-radius:6px;padding:1px 8px}
+.st-pending{background:var(--warn-soft);color:var(--warn)}
+.st-accepted{background:var(--good-soft);color:var(--good)}
+.st-declined{background:var(--surface-2);color:var(--ink-2)}
+.iv-rule{font-size:13px;color:var(--ink-2)}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.opts li{display:grid;grid-template-columns:minmax(0,1fr) auto 92px;gap:8px;align-items:center;font-size:13px;border-radius:8px;padding:5px 8px;border:1px solid transparent}
+.opts li.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opts small{font-family:var(--font-mono);font-size:11px;color:var(--ink-2)}
+.est{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}
+.est i{height:6px;border-radius:3px;background:var(--surface-2);position:relative}
+.est i::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--w);background:var(--accent);border-radius:3px}
+.est .num{font-size:12px}
+.opts-cap{font-size:12px;color:var(--ink-2)}
+.console{border:1.5px solid var(--warn);border-radius:10px;padding:10px 12px;display:grid;gap:8px;background:var(--warn-soft)}
+.console-h{font-size:12px;font-weight:700;color:var(--warn)}
+.console p{font-size:13.5px}
+.evalbox{border-top:1px dashed var(--line);padding-top:10px;font-size:13.5px;display:grid;gap:4px}
+.evalbox b{font-weight:600}
+
+/* log */
+.log{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;display:grid;gap:2px;align-content:start}
+.lg{display:grid;grid-template-columns:48px 52px minmax(0,1fr);gap:2px 10px;padding:5px 6px;border-radius:7px;font-size:13px;align-items:baseline}
+.lg:nth-child(odd){background:var(--surface-2)}
+.lg-t{font-size:11.5px;color:var(--ink-2)}
+.lg-k{font-size:11px;font-weight:600;border-radius:5px;padding:0 6px;text-align:center;justify-self:start}
+.lg-event .lg-k{background:var(--service-soft);color:var(--service)}
+.lg-model .lg-k{background:var(--predict-soft);color:var(--predict)}
+.lg-policy .lg-k{background:var(--accent-soft);color:var(--accent)}
+.lg-audit .lg-k{background:var(--warn-soft);color:var(--warn)}
+.lg-audit{outline:1px solid var(--warn);outline-offset:-1px}
+.lg-x{min-width:0;overflow-wrap:anywhere}
+.lg-c{grid-column:3;font-family:var(--font-mono);font-size:11px;color:var(--ink-2);unicode-bidi:isolate;justify-self:start}
+:root[data-theme="dark"] .lg-event .lg-k{color:var(--service-ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lg-event .lg-k{color:var(--service-ink)}}
+
+/* evaluation */
+.evalsec,.gov{padding-block:26px 6px;display:grid;gap:14px}
+.sec-h{display:grid;gap:4px}
+.sec-h h2{font-size:21px}
+.sec-h p{color:var(--ink-2);font-size:14px}
+.evalgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:start;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--ink-2);font-weight:600}
+td .num{font-size:13px}
+tr.total td{font-weight:600;border-top:2px solid var(--line)}
+.d{font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.d.good{background:var(--good-soft);color:var(--good)}
+.d.bad{background:var(--bad-soft);color:var(--bad)}
+.d.same{background:var(--surface-2);color:var(--ink-2)}
+.v{font-size:12px;font-weight:600;white-space:nowrap}
+.v.ok{color:var(--good)}.v.no{color:var(--bad)}
+.tcap{font-size:12px;color:var(--ink-2)}
+.oc{display:grid;gap:12px}
+.oc h3{font-size:14.5px;font-family:var(--font-body);font-weight:700}
+.oc ul{margin:0;padding-inline-start:18px;display:grid;gap:5px;font-size:14px}
+.oc .w li::marker{color:var(--good)}
+.oc .x li::marker{color:var(--bad)}
+.learn{display:grid;gap:4px;font-size:13px;background:var(--surface-2);border-radius:9px;padding:9px 12px}
+.crit{list-style:none;margin:0;padding:0;display:grid;gap:7px;counter-reset:c}
+.crit li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;font-size:14px}
+.crit .ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;font-family:var(--font-mono);color:var(--ink-2)}
+.crit li.ok .ck{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.crit small{display:block;color:var(--ink-2);font-size:12px}
+
+/* controlled trial */
+.trial{padding-block:26px 6px;display:grid;gap:14px}
+.caveat{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:var(--r);padding:10px 14px;font-size:14px;max-width:none}
+.caveat b{color:var(--warn)}
+.trial-ctl{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.ctl-item{display:grid;gap:6px;min-width:0}
+.ctl-l{font-size:12.5px;color:var(--ink-2);font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:3px;background:var(--surface-2);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:6px 11px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink-2)}
+.seg button[aria-checked="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.sl{flex:1 1 260px}
+.sl label{font-size:13.5px;font-weight:600}
+.sl input{width:100%;accent-color:var(--accent);margin:0}
+.sl > *{min-width:0;max-width:100%}
+.trial td:first-child{min-width:150px}
+.sl small{font-size:12px;color:var(--ink-2)}
+.trialgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.gA{background:var(--g-a)}.gB{background:var(--g-b)}.gC{background:var(--predict)}.gD{background:var(--accent)}
+.gk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--surface);vertical-align:middle}
+.rand{display:flex;flex-wrap:wrap;gap:3px}
+.rand span{width:17px;height:17px;border-radius:4px;font-size:9.5px;font-weight:700;display:grid;place-items:center;color:var(--surface);font-family:var(--font-mono)}
+.dp{display:grid;gap:6px}
+.dp-row{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:12px;align-items:center}
+.dp-track{position:relative;height:48px;background:var(--surface-2);border-radius:8px}
+.dp-track i{position:absolute;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);opacity:.8}
+.dp-ci{position:absolute;top:50%;height:4px;transform:translateY(-50%);border-radius:2px;background:var(--ink)}
+.dp-mean{position:absolute;top:5px;bottom:5px;width:3px;transform:translateX(-50%);background:var(--ink);border-radius:2px}
+.dp-lab{font-size:13px;display:grid;text-align:right}
+.dp-lab small{color:var(--ink-2);font-size:11.5px}
+.dp-axis{position:relative;height:18px;margin-right:212px;font-size:11px;color:var(--ink-2)}
+.dp-axis span{position:absolute;transform:translateX(-50%);font-family:var(--font-mono)}
+.blk{display:block;color:var(--ink-2);font-size:11.5px}
+.fo{position:relative;height:18px;min-width:140px}
+.fo .z{position:absolute;top:0;bottom:0;width:1px;background:var(--ink-2)}
+.fo .ci{position:absolute;top:7px;height:4px;border-radius:2px}
+.fo .pt{position:absolute;top:4px;width:10px;height:10px;border-radius:50%;transform:translateX(-50%);border:2px solid var(--surface)}
+.pow{display:grid;gap:12px}
+.pw{display:grid;gap:4px}
+.pw-h{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}
+.pw-h .num{font-weight:600}
+.pw-bar{height:10px;background:var(--surface-2);border-radius:5px;position:relative}
+.pw-bar i{position:absolute;inset-block:0;inset-inline-start:0;width:var(--w);border-radius:5px;background:var(--accent)}
+.pw-bar i.low{background:var(--warn)}
+.pw-bar b{position:absolute;top:-3px;bottom:-3px;inset-inline-start:80%;width:2px;background:var(--ink)}
+.verdict{font-size:14px;background:var(--surface-2);border-radius:9px;padding:9px 12px}
+
+/* governance */
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lvc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:6px;align-content:start}
+.lvc h3{font-size:15px}
+.lvc p{font-size:13.5px}
+.lvc .ex{font-size:12.5px;color:var(--ink-2)}
+.principles{font-size:13.5px;color:var(--ink-2);text-align:center;border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.foot{padding-block:24px 36px;color:var(--ink-2);font-size:13px;max-width:none}
+.foot p{max-width:90ch}
+
+@media (max-width:1240px){
+  .grid{grid-template-columns:minmax(300px,370px) minmax(0,1fr);grid-template-areas:"service layer" "journey journey"}
+  .jlist{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+  .jn{padding-bottom:0}
+  .jn::before{display:none}
+  .panels{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:980px){
+  .stages{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .evalgrid{grid-template-columns:minmax(0,1fr)}
+  .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"service" "layer" "journey"}
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dims{grid-template-columns:minmax(0,1fr)}
+  .levels{grid-template-columns:minmax(0,1fr)}
+  .lg{grid-template-columns:44px minmax(0,1fr)}
+  .lg-k{grid-column:2}
+  .lg-x,.lg-c{grid-column:1 / -1}
+  .factors li{grid-template-columns:minmax(0,1fr) 54px 44px}
+  .dp-row{grid-template-columns:minmax(0,1fr)}
+  .dp-lab{order:-1}
+  .dp-axis{margin-right:0}
+}
+@media (max-width:1100px){ .trialgrid{grid-template-columns:minmax(0,1fr)} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="app" dir="rtl" lang="ar">
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="brandrow">
+      <span class="logo" dir="ltr">GOVX</span>
+      <span class="brand-sub" dir="ltr">Government X · Predictive Service Friction Optimization</span>
+      <span class="synth">نموذج أولي · بيانات اصطناعية بالكامل</span>
+    </div>
+    <h1>رحلة «تجديد وثيقة» افتراضية، وفوقها طبقة <bdi>GOVX</bdi></h1>
+    <p class="lede">الخدمة القائمة تبقى كما هي. فوقها تعمل طبقة <bdi>GOVX</bdi>: ترصد أحداث الرحلة، وتحسب مؤشر العبء <bdi>GSFS</bdi>، وتتنبأ بالتعثر قبل الخطوة، وتختار مساعدة محكومة بمستوى الخطورة، ثم تقارن النتيجة بالمسار نفسه دون تدخل. تقدّم المحاكاة خطوة بخطوة، أو شغّلها تلقائيًا.</p>
+    <ol class="stages" id="stages" aria-label="مراحل GOVX الست"></ol>
+  </div>
+</header>
+
+<section class="wrap controls" aria-label="التحكم في المحاكاة">
+  <div class="ctl-h"><h2>اختر مستفيدًا افتراضيًا</h2><p>كل مستفيد يمرّ بالخطوات السبع نفسها، لكن بظروف مختلفة.</p></div>
+  <div class="personas" id="personas" role="radiogroup" aria-label="المستفيد الافتراضي"></div>
+  <div class="actions">
+    <button class="btn btn-primary" id="btnNext" type="button"></button>
+    <button class="btn btn-line" id="btnPlay" type="button">تشغيل تلقائي</button>
+    <button class="btn btn-line" id="btnReset" type="button">إعادة من البداية</button>
+    <p class="status" id="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<main class="wrap grid">
+  <section class="col col-journey" aria-labelledby="hJ">
+    <div class="col-h"><h2 id="hJ">رحلة المستفيد</h2><span>خريطة الرحلة · <bdi>Journey Graph</bdi> · عبء كل خطوة من 100</span></div>
+    <ol class="jlist" id="jlist"></ol>
+  </section>
+  <section class="col col-service" aria-labelledby="hS">
+    <div class="col-h"><h2 id="hS">الخدمة القائمة</h2><span>كما يراها المستفيد · <bdi>GOVX</bdi> لا يستبدلها</span></div>
+    <div id="phone"></div>
+  </section>
+  <section class="col col-layer" aria-labelledby="hL">
+    <div class="col-h layer-h"><h2 id="hL">طبقة <bdi>GOVX</bdi></h2><span>تعمل فوق الخدمة: ترصد وتقيس وتتنبأ وتتدخل</span></div>
+    <div class="panels">
+      <article class="panel" data-stage="measure" id="pMeasure"><header class="ph"><span class="pdotc"></span>القياس · مؤشر العبء <bdi>GSFS</bdi></header><div id="gsfs"></div></article>
+      <article class="panel" data-stage="predict" id="pPredict"><header class="ph"><span class="pdotc"></span>التنبؤ بالتعثر</header><div id="pred"></div></article>
+      <article class="panel" data-stage="intervene" id="pIntervene"><header class="ph"><span class="pdotc"></span>التدخل والحوكمة</header><div id="iv"></div></article>
+      <article class="panel" data-stage="observe" id="pObserve"><header class="ph"><span class="pdotc"></span>الرصد · سجل الأحداث والتدقيق <span class="cnt num" id="logCount"></span></header><ol class="log" id="log"></ol></article>
+    </div>
+  </section>
+</main>
+
+<section class="wrap evalsec" aria-labelledby="hE">
+  <div class="sec-h"><h2 id="hE">التقييم: مع <bdi>GOVX</bdi> مقابل المسار نفسه دون تدخل</h2><p id="cmpCap"></p></div>
+  <div class="evalgrid">
+    <article class="panel" data-stage="evaluate" id="pEval"><header class="ph"><span class="pdotc"></span>المؤشرات الثمانية والزمن</header><div id="cmp"></div></article>
+    <article class="panel" data-stage="predict"><header class="ph"><span class="pdotc"></span>هل أصاب التنبؤ؟</header><div id="peval"></div></article>
+  </div>
+  <div class="evalgrid">
+    <article class="panel" data-stage="learn" id="pLearn"><header class="ph"><span class="pdotc"></span>ما نجح وما لم ينجح · التعلم</header><div id="outcome"></div></article>
+    <article class="panel"><header class="ph"><span class="pdotc"></span>معايير قبول النموذج الأولي (من عرض الفكرة)</header><ol class="crit" id="crit"></ol></article>
+  </div>
+</section>
+
+<section class="wrap trial" aria-labelledby="hT">
+  <div class="sec-h"><h2 id="hT">التجربة المضبوطة: محاكاة طريقة التحليل</h2><p>الرحلة أعلاه توضّح الآلية لمستفيد واحد. خطة العرض تختبر الفكرة بتجربة مضبوطة: نحو 48 مشاركًا يوزَّعون عشوائيًا على أربع مجموعات، وتُعلن النتائج بحجم الأثر وفترات الثقة لا بنسبة التحسن وحدها.</p></div>
+  <p class="caveat"><b>هذه محاكاة، وليست نتائج.</b> متوسطات المجموعات افتراضات وضعناها نحن، ويمكنك تغيير أثر <bdi>GOVX</bdi> المفترض. تفتح الصفحة على توزيع قريب من الافتراضات، و«توزيع عشوائي جديد» يُظهر كم تتغير النتائج من عينة إلى أخرى. الغرض أن ترى كيف سيُبلَّغ عن النتائج، وهل تكفي عينة بهذا الحجم لرصد أثر بهذا الحجم. جرّب أثرًا مقداره <span class="num">0%</span> لترى شكل النتائج حين لا يحقق <bdi>GOVX</bdi> شيئًا.</p>
+  <div class="trial-ctl">
+    <div class="ctl-item"><span class="ctl-l">المؤشر</span><div class="seg" id="tMetric" role="radiogroup" aria-label="المؤشر"></div></div>
+    <div class="ctl-item sl"><label for="tEff" id="tEffLab"></label><input type="range" id="tEff" min="0" max="60" step="5"><small id="tEffNote"></small></div>
+    <div class="ctl-item"><span class="ctl-l">حجم العينة</span><div class="seg" id="tN" role="radiogroup" aria-label="حجم العينة"></div></div>
+    <div class="ctl-item"><span class="ctl-l">التوزيع العشوائي · البذرة <span class="num" id="tSeed"></span></span><button type="button" class="btn btn-line" id="tReseed">توزيع عشوائي جديد</button></div>
+  </div>
+  <div class="trialgrid">
+    <article class="panel"><header class="ph"><span class="pdotc"></span>المشاركون وقيمهم لكل مجموعة</header><div class="rand" id="tRand" aria-label="توزيع المشاركين على المجموعات"></div><div id="tPlot"></div></article>
+    <article class="panel"><header class="ph"><span class="pdotc"></span>افتراضات المحاكاة</header><div id="tAssume"></div></article>
+  </div>
+  <div class="trialgrid">
+    <article class="panel"><header class="ph"><span class="pdotc"></span>النتائج كما ستُبلَّغ: الفرق وحجم الأثر وفترات الثقة</header><div id="tRes"></div></article>
+    <article class="panel"><header class="ph"><span class="pdotc"></span>هل يكفي حجم العينة؟</header><div id="tPow"></div></article>
+  </div>
+</section>
+
+<section class="wrap gov" aria-labelledby="hG">
+  <div class="sec-h"><h2 id="hG">كلما ارتفعت الخطورة، انتقل القرار إلى الإنسان</h2><p>مستويات الحوكمة التي تقيّد كل تدخل في هذا النموذج.</p></div>
+  <div class="levels">
+    <div class="lvc"><span class="lv lv1">المستوى 1 · منخفضة الخطورة</span><p>تنفيذ آلي وفق قواعد وصلاحيات معتمدة.</p><p class="ex">في النموذج: «المساعدة» بتفعيل وضع الإرشاد.</p></div>
+    <div class="lvc"><span class="lv lv2">المستوى 2 · متوسطة الخطورة</span><p>تنفيذ بعد موافقة المستفيد، وله أن يرفض.</p><p class="ex">في النموذج: «التعبئة المسبقة» و«الأتمتة» لجلب الإفادة.</p></div>
+    <div class="lvc"><span class="lv lv3">المستوى 3 · عالية الخطورة</span><p>يجهّز الذكاء الاصطناعي المعاملة، ويعتمد الموظف التنفيذ.</p><p class="ex">في النموذج: «التصعيد» واعتماد صورة التجديد السابق.</p></div>
+    <div class="lvc"><span class="lv lv4">المستوى 4 · حرجة</span><p>القرار البشري إلزامي، ولا ينفّذ <bdi>GOVX</bdi> شيئًا.</p><p class="ex">مثل رفض الأهلية أو إلغاء وثيقة. لا تصل إليه هذه الرحلة.</p></div>
+  </div>
+  <p class="principles">أقل الصلاحيات · التحقق من الهوية · سجلات التدقيق · لا تنفيذ لقرار عالي الأثر دون اعتماد مخوّل</p>
+</section>
+
+<footer class="wrap foot">
+  <p>نموذج أولي لعرض فكرة <bdi>GOVX</bdi>. المستفيدون والجهتان (أ) و(ب) والبيانات والأوزان والتقديرات كلها افتراضية لأغراض الشرح، ولا يوجد أي تكامل مع أنظمة حكومية حقيقية. الأرقام هنا توضّح آلية القياس والتنبؤ والتدخل، وليست نتائج تجربة. أما المستهدفات الواردة في عرض الفكرة، مثل خفض زمن الإنجاز <span class="num">30%</span>، فتُختبر في التجربة المضبوطة ويُبلَّغ عنها بحجم الأثر وفترات الثقة.</p>
+</footer>
+</div>
+
+<script>
+/*ENGINE-START*/
+const THRESH = 0.5;
+const INTERCEPT = -2.0;
+const STEPS = [
+  {id:'s1', name:'تسجيل الدخول',              median:2, prior:0,    ll:0},
+  {id:'s2', name:'التحقق من الأهلية',         median:2, prior:-0.5, ll:0},
+  {id:'s3', name:'البيانات الشخصية والعنوان', median:5, prior:0.2,  ll:1.6},
+  {id:'s4', name:'المستندات المطلوبة',        median:8, prior:0.6,  ll:1.8},
+  {id:'s5', name:'سداد الرسوم',               median:3, prior:-0.6, ll:0},
+  {id:'s6', name:'المراجعة والإرسال',         median:3, prior:0,    ll:0.9},
+  {id:'s7', name:'إصدار الوثيقة',             median:1, prior:-2.0, ll:0},
+];
+const DIMS = [
+  {k:'st', ar:'الخطوات',            en:'Steps',            stepCap:8,  jCap:30},
+  {k:'er', ar:'الأخطاء',            en:'Errors',           stepCap:3,  jCap:6},
+  {k:'wt', ar:'الانتظار',           en:'Waiting',          stepCap:20, jCap:40, unit:'د'},
+  {k:'ho', ar:'التحويل بين الجهات', en:'Handoffs',         stepCap:2,  jCap:4},
+  {k:'rp', ar:'تكرار البيانات',     en:'Repeated data',    stepCap:10, jCap:25},
+  {k:'dc', ar:'المستندات',          en:'Documents',        stepCap:3,  jCap:5},
+  {k:'ef', ar:'الجهد المُدرَك',     en:'Perceived effort', effort:true},
+  {k:'hp', ar:'طلبات المساعدة',     en:'Help requests',    stepCap:2,  jCap:5},
+];
+// t = minutes, st = screens/actions, er = errors, wt = waiting minutes, ho = handoffs, rp = re-entered fields, dc = documents uploaded, ef = perceived effort 1-7, hp = help requests
+function M(t,st,er,wt,ho,rp,dc,ef,hp,n){ return {t,st,er,wt,ho,rp,dc,ef,hp,n:n||{}}; }
+
+const PERSONAS = {
+  sara: {
+    name:'سارة', role:'تجدّد الوثيقة لأول مرة', full:'سارة ع.', id:'1•••••••47', phone:'05•• ••• 812', addr:'GXAD 4417', mail:'s•••@example.com', expiry:'تنتهي بعد 21 يومًا', docNo:'004417',
+    traits:['أول تجديد','العنوان الوطني تغيّر','تحتاج إفادة من الجهة (ب)'],
+    f:{first:1, addr:1, extDoc:1, lowlit:0}, docOnFile:false,
+    steps:{
+      s1:{base:M(2,3,0,0,0,0,0,2,0)},
+      s2:{base:M(2,2,0,1,0,2,0,2,0,{rpNote:'إعادة إدخال رقم الهوية وتاريخ الميلاد', wait:'انتظار نتيجة التحقق'})},
+      s3:{base:M(9,5,2,0,0,9,0,5,1,{errs:['العنوان المُدخل لا يطابق العنوان الوطني المسجّل','صيغة الرمز البريدي غير صحيحة'], help:'فتح صفحة الأسئلة الشائعة عن العنوان'}),
+          prefill:M(3,2,0,0,0,1,0,2,0,{extra:[['prefill.applied','تعبئة 8 حقول من السجلات، منها العنوان الوطني المحدّث']], rpNote:'تأكيد رقم الجوال يدويًا'})},
+      s4:{base:M(24,7,1,15,2,4,3,6,1,{errs:['الصورة الشخصية مرفوضة: الخلفية غير مطابقة'], help:'اتصال بمركز الاتصال للسؤال عن الإفادة', handoff:['مغادرة الخدمة إلى منصة الجهة (ب) لطلب الإفادة','العودة إلى الخدمة بملف الإفادة'], wait:'انتظار إصدار الإفادة من الجهة (ب)', docs:['الصورة الشخصية','الصورة الشخصية (إعادة رفع)','إفادة الجهة (ب)'], rpNote:'إعادة إدخال 4 حقول في منصة الجهة (ب)'}),
+          automate:M(9,4,1,2,0,0,2,3,0,{extra:[['api.request','طلب الإفادة من الجهة (ب) عبر واجهة ربط رسمية'],['api.received','استلام الإفادة وإرفاقها بالطلب']], errs:['الصورة الشخصية مرفوضة: الخلفية غير مطابقة'], wait:'انتظار رد واجهة الربط', docs:['الصورة الشخصية','الصورة الشخصية (إعادة رفع)']})},
+      s5:{base:M(3,3,0,1,0,0,0,2,0,{wait:'انتظار تأكيد السداد'})},
+      s6:{base:M(5,3,1,0,0,2,1,4,1,{errs:['تعارض في كتابة الاسم بين الإفادة والنموذج'], help:'طلب مساعدة عبر المحادثة', docs:['إفادة الجهة (ب) بعد تصحيح الاسم'], rpNote:'إعادة كتابة الاسم في حقلين'}),
+          after_automate:M(2,2,0,0,0,0,0,1,0,{extra:[['check.match','تطابق البيانات تلقائيًا لأن الإفادة واردة من مصدرها']]})},
+      s7:{base:M(1,1,0,0,0,0,0,1,0)},
+    }
+  },
+  khaled: {
+    name:'خالد', role:'يجد صعوبة في الخدمات الرقمية', full:'خالد م.', id:'1•••••••03', phone:'05•• ••• 290', addr:'GXKH 1180', mail:'—', expiry:'تنتهي بعد 9 أيام', docNo:'001180',
+    traits:['سبق له التجديد','تعثّر في جلسات سابقة','المستندات محفوظة في الملف'],
+    f:{first:0, addr:0, extDoc:0, lowlit:1}, docOnFile:true,
+    steps:{
+      s1:{base:M(6,5,1,0,0,0,0,5,0,{errs:['انتهت صلاحية رمز التحقق قبل إدخاله']})},
+      s2:{base:M(3,2,0,0,0,2,0,3,0,{rpNote:'إعادة إدخال رقم الهوية وتاريخ الميلاد'})},
+      s3:{base:M(10,6,1,0,0,9,0,6,1,{errs:['رقم الجوال بصيغة غير مقبولة'], help:'اتصال بمركز الاتصال للسؤال عن الحقول'}),
+          assist:M(6,6,0,0,0,9,0,3,0,{extra:[['assist.on','تفعيل وضع الإرشاد: شرح لكل حقل وتحقق فوري']]})},
+      s4:{base:M(18,6,2,10,0,0,3,7,2,{errs:['الصورة مرفوضة: الإضاءة غير كافية','الصورة مرفوضة: المقاس غير مطابق'], help:'اتصالان بمركز الاتصال', wait:'انتظار في مركز الاتصال', docs:['الصورة الشخصية','الصورة الشخصية (محاولة ثانية)','الصورة الشخصية (محاولة ثالثة)']}),
+          escalate:M(7,2,0,4,0,0,0,2,0,{extra:[['case.ready','ملف الطلب جاهز لدى الموظف المختص'],['case.reuse','استخدام صورة التجديد السابق بعد اعتماد الموظف']], wait:'انتظار مراجعة الموظف'})},
+      s5:{base:M(4,3,0,0,0,0,0,3,0)},
+      s6:{base:M(6,3,0,0,0,0,0,4,1,{help:'طلب مساعدة لفهم ملخص الطلب'})},
+      s7:{base:M(1,1,0,0,0,0,0,1,0)},
+    }
+  },
+  noura: {
+    name:'نورة', role:'مستخدمة متمرّسة', full:'نورة س.', id:'1•••••••88', phone:'05•• ••• 530', addr:'GXNR 7731', mail:'n•••@example.com', expiry:'تنتهي بعد 30 يومًا', docNo:'007731',
+    traits:['سبق لها التجديد','بياناتها محدّثة','المستندات محفوظة في الملف'],
+    f:{first:0, addr:0, extDoc:0, lowlit:0}, docOnFile:true,
+    steps:{
+      s1:{base:M(1,3,0,0,0,0,0,1,0)},
+      s2:{base:M(2,2,0,0,0,2,0,1,0,{rpNote:'إعادة إدخال رقم الهوية وتاريخ الميلاد'})},
+      s3:{base:M(5,5,0,0,0,9,0,2,0)},
+      s4:{base:M(6,3,0,0,0,0,1,2,0,{docs:['الصورة الشخصية']})},
+      s5:{base:M(2,3,0,0,0,0,0,1,0)},
+      s6:{base:M(2,2,0,0,0,0,0,1,0)},
+      s7:{base:M(1,1,0,0,0,0,0,1,0)},
+    }
+  },
+};
+
+const IV = {
+  inform:   {ar:'التنبيه',          en:'Inform',    level:1},
+  assist:   {ar:'المساعدة',         en:'Assist',    level:1},
+  recommend:{ar:'التوصية',          en:'Recommend', level:1},
+  prefill:  {ar:'التعبئة المسبقة',  en:'Pre-fill',  level:2},
+  automate: {ar:'الأتمتة',          en:'Automate',  level:2},
+  escalate: {ar:'التصعيد',          en:'Escalate',  level:3},
+};
+const LEVELS = {1:'تنفيذ آلي وفق قواعد وصلاحيات معتمدة', 2:'تنفيذ بعد موافقة المستفيد', 3:'يجهّز الذكاء الاصطناعي المعاملة، ويعتمد الموظف التنفيذ', 4:'القرار البشري إلزامي'};
+const FRICTION = {
+  data_error:'خطأ في إدخال البيانات',
+  ext_doc:'مستند ناقص يتطلب التحويل إلى جهة أخرى',
+  usability:'صعوبة في إكمال الخطوة',
+  abandon:'تعثّر متكرر وخطر التخلي عن الخدمة',
+  review_error:'تعارض في البيانات عند المراجعة',
+};
+// Beta(a, b) success counts per friction type, from earlier synthetic journeys
+const EST0 = {
+  data_error:  {prefill:[42,8], assist:[29,17], inform:[24,23]},
+  ext_doc:     {automate:[44,6], inform:[26,21], recommend:[19,21]},
+  usability:   {assist:[36,14], inform:[20,25]},
+  abandon:     {escalate:[34,8], assist:[29,21]},
+  review_error:{assist:[33,17], escalate:[21,14]},
+};
+const SCOPE = {
+  prefill:'نطاق الصلاحية: قراءة الاسم والجوال والعنوان الوطني فقط',
+  automate:'نطاق الصلاحية: طلب مستند واحد من الجهة (ب) بعد موافقة المستفيد',
+  escalate:'نطاق الصلاحية: مشاركة ملف الطلب مع موظف مخوّل فقط',
+  assist:'نطاق الصلاحية: لا وصول إلى بيانات إضافية',
+  inform:'نطاق الصلاحية: لا وصول إلى بيانات إضافية',
+  recommend:'نطاق الصلاحية: لا وصول إلى بيانات إضافية',
+};
+
+function newState(pk){
+  return {pk, i:0, phase:'predict', stage:[], view:{i:0, mode:'upcoming'}, preds:{}, iv:{}, done:[], log:[], clock:0,
+    est: JSON.parse(JSON.stringify(EST0)), learn:[], evals:{}, status:'', statusWait:false};
+}
+function addLog(S, kind, code, text, t){ S.log.push({kind, code, text, t: t==null ? S.clock : t}); }
+function sumM(list){
+  const o={t:0,st:0,er:0,wt:0,ho:0,rp:0,dc:0,ef:0,hp:0};
+  list.forEach(m=>{ for(const k in o) o[k]+=m[k]; });
+  o.ef = list.length ? o.ef/list.length : 0;
+  return o;
+}
+function normDim(d, v, level){
+  if (d.effort) return Math.max(0, Math.min(1, (v-1)/6));
+  return Math.min(1, v / (level==='step' ? d.stepCap : d.jCap));
+}
+function score(m, level){ return Math.round(100 * DIMS.reduce((a,d)=>a+normDim(d, m[d.k], level), 0) / DIMS.length); }
+function friction(m){ return m.er>0 || m.ho>0 || m.hp>0 || m.wt>=10; }
+function resolved(type, m){
+  switch(type){
+    case 'data_error': return m.er===0;
+    case 'ext_doc': return m.ho===0;
+    case 'usability': return m.er===0 && m.hp===0;
+    case 'abandon': return m.er===0 && m.hp===0;
+    case 'review_error': return m.er===0;
+  }
+  return !friction(m);
+}
+function ctx(S){
+  const last=S.done[S.done.length-1];
+  if(!last) return {errLast:0, dwell:1};
+  return {errLast:last.m.er, dwell:last.m.t / STEPS[last.i].median};
+}
+function frictionType(top, i){
+  if(!top) return 'usability';
+  switch(top.k){
+    case 'addr': return 'data_error';
+    case 'extDoc': return 'ext_doc';
+    case 'lowlit': return i===2 ? 'usability' : 'abandon';
+    case 'err': return i===5 ? 'review_error' : 'usability';
+  }
+  return 'usability';
+}
+function predict(P, i, c){
+  const s=STEPS[i], f=P.f, T=[];
+  if (s.prior) T.push({k:'prior', ar:'طبيعة خطوة «'+s.name+'»', v:s.prior});
+  if (f.first) T.push({k:'first', ar:'أول تجديد لهذه الوثيقة', v:0.7});
+  if (i===2 && f.addr) T.push({k:'addr', ar:'العنوان الوطني تغيّر منذ آخر معاملة', v:1.6});
+  if (i===3 && f.extDoc) T.push({k:'extDoc', ar:'الخطوة تطلب إفادة غير متوفرة من الجهة (ب)', v:1.9});
+  if (f.lowlit && s.ll) T.push({k:'lowlit', ar:'تعثّر مسجّل في جلسات سابقة مشابهة', v:s.ll});
+  if (c.errLast) T.push({k:'err', ar: c.errLast===1 ? 'خطأ في الخطوة السابقة' : 'أخطاء متعددة في الخطوة السابقة', v:0.8*Math.min(c.errLast,2)});
+  const dw=Math.min(c.dwell,2);
+  if (dw>1.05) T.push({k:'dwell', ar:'بطء في الخطوة السابقة مقارنة بالوسيط', v:Math.round(80*(dw-1))/100});
+  const z = INTERCEPT + T.reduce((a,t)=>a+t.v, 0);
+  const p = 1/(1+Math.exp(-z));
+  const pos = T.filter(t=>t.v>0).sort((a,b)=>b.v-a.v);
+  return {i, z, p, terms:T, type: frictionType(pos[0], i)};
+}
+function options(S, type){
+  return Object.entries(S.est[type]).map(([k,[a,b]])=>({k, est:a/(a+b), n:a+b, level:IV[k].level})).sort((x,y)=>y.est-x.est);
+}
+// variant chosen for step i; ignoreOwn = counterfactual without this step's own intervention
+function variantFor(S, i, ignoreOwn){
+  const P=PERSONAS[S.pk], sv=P.steps[STEPS[i].id], iv=S.iv[i];
+  if (!ignoreOwn && iv && iv.status==='accepted' && sv[iv.key]) return iv.key;
+  for (const k of Object.keys(sv)){
+    if (!k.startsWith('after_')) continue;
+    const dep=k.slice(6);
+    if (Object.values(S.iv).some(x=>x.i<i && x.status==='accepted' && x.key===dep)) return k;
+  }
+  return 'base';
+}
+function fieldsWord(n){ return n===1?'حقل واحد':n===2?'حقلين':n<=10?n+' حقول':n+' حقلًا'; }
+function eventsFor(i, m){
+  const s=STEPS[i], n=m.n, ev=[];
+  ev.push(['step.start','بدء خطوة «'+s.name+'»']);
+  (n.extra||[]).forEach(e=>ev.push(e));
+  if (m.rp) ev.push(['data.reentry', n.rpNote || ('إعادة إدخال '+fieldsWord(m.rp)+' موجودة لدى الجهات')]);
+  (n.errs||[]).forEach(e=>ev.push(['validation.error', e]));
+  if (m.hp) ev.push(['help.request', n.help || 'طلب مساعدة']);
+  if (n.handoff) ev.push(['handoff.out', n.handoff[0]]);
+  if (m.wt) ev.push(['wait', (n.wait || 'انتظار')+' · '+m.wt+' د']);
+  (n.docs||[]).forEach(d=>ev.push(['doc.upload','رفع: '+d]));
+  if (n.handoff) ev.push(['handoff.in', n.handoff[1]]);
+  ev.push(['step.complete','اكتمال الخطوة في '+m.t+' د']);
+  return ev;
+}
+const fmt2 = x => x.toFixed(2);
+
+function step(S){
+  const P=PERSONAS[S.pk];
+  S.statusWait=false;
+  switch(S.phase){
+    case 'predict': {
+      S.view={i:S.i, mode:'upcoming'};
+      if (S.i===0){
+        S.stage=['observe'];
+        S.status='بدأت الرحلة. يرصد GOVX الأحداث من أول خطوة، ويبدأ التنبؤ قبل الخطوة الثانية.';
+        S.phase='execute'; return;
+      }
+      const pr=predict(P, S.i, ctx(S)); S.preds[S.i]=pr;
+      addLog(S,'model','predict.score','احتمال التعثر في «'+STEPS[S.i].name+'»: '+fmt2(pr.p));
+      S.stage=['predict'];
+      if (pr.p>=THRESH){ S.phase='decide'; S.status='الاحتمال '+fmt2(pr.p)+' تجاوز العتبة 0.50، والتعثر المتوقع: '+FRICTION[pr.type]+'.'; }
+      else { S.phase='execute'; S.status='الاحتمال '+fmt2(pr.p)+' تحت العتبة 0.50، فلا تدخل ويستمر القياس.'; addLog(S,'policy','policy.none','لا تدخل: الاحتمال تحت العتبة'); }
+      return;
+    }
+    case 'decide': {
+      const pr=S.preds[S.i], opts=options(S, pr.type), ch=opts[0];
+      const iv={i:S.i, key:ch.k, type:pr.type, level:IV[ch.k].level, est:ch.est, opts, status:'pending', actor: IV[ch.k].level===3 ? 'employee' : (IV[ch.k].level===2 ? 'beneficiary' : 'system')};
+      S.iv[S.i]=iv; S.stage=['intervene'];
+      addLog(S,'policy','policy.select','اختيار «'+IV[ch.k].ar+'» · المستوى '+iv.level+' · فعالية مقدّرة '+fmt2(ch.est));
+      addLog(S,'policy','policy.scope', SCOPE[ch.k]);
+      if (iv.level===1){
+        iv.status='accepted';
+        addLog(S,'audit','audit.auto','المستوى 1 · النظام · تنفيذ آلي وفق قاعدة معتمدة');
+        S.phase='execute'; S.status='اختار GOVX «'+IV[ch.k].ar+'» (المستوى 1)، ويُنفَّذ آليًا دون انتظار.';
+      } else if (iv.level===2){
+        S.phase='await'; S.statusWait=true; S.status='بانتظار موافقة المستفيد على «'+IV[ch.k].ar+'» (المستوى 2). اختر من شاشة الخدمة.';
+      } else {
+        addLog(S,'policy','ai.prepare','جهّز الذكاء الاصطناعي ملف المعاملة للموظف المختص');
+        S.phase='await'; S.statusWait=true; S.status='بانتظار اعتماد الموظف المختص (المستوى 3). اختر من شاشة الموظف في لوحة التدخل.';
+      }
+      return;
+    }
+    case 'await': S.statusWait=true; return;
+    case 'execute': {
+      const i=S.i, vk=variantFor(S,i,false), m=P.steps[STEPS[i].id][vk];
+      const ev=eventsFor(i, m);
+      ev.forEach((e,j)=>addLog(S,'event',e[0],e[1], S.clock + m.t*(j/Math.max(ev.length-1,1))));
+      S.clock+=m.t;
+      S.done.push({i, vk, m});
+      S.view={i, mode:'done'};
+      S.stage=['observe','measure'];
+      S.status='اكتملت «'+STEPS[i].name+'» في '+m.t+' د، وعبء الخطوة '+score(m,'step')+' من 100.';
+      const iv=S.iv[i];
+      if (iv && iv.status==='accepted') S.phase='evaluate';
+      else { S.i++; S.phase = S.i>=STEPS.length ? 'final' : 'predict'; }
+      return;
+    }
+    case 'evaluate': {
+      const i=S.i, iv=S.iv[i], d=S.done.find(x=>x.i===i);
+      const cf=P.steps[STEPS[i].id][variantFor(S,i,true)];
+      S.evals[i]={cf, act:d.m, resolved:resolved(iv.type, d.m)};
+      addLog(S,'model','evaluate.step','أثر «'+IV[iv.key].ar+'»: الزمن '+cf.t+' ← '+d.m.t+' د، والعبء '+score(cf,'step')+' ← '+score(d.m,'step'));
+      S.stage=['evaluate'];
+      S.status='قِيس أثر «'+IV[iv.key].ar+'»: '+(S.evals[i].resolved ? 'عالج التعثر المتوقع.' : 'لم يعالج التعثر المتوقع.')+' الزمن '+cf.t+' ← '+d.m.t+' د.';
+      S.i++; S.phase = S.i>=STEPS.length ? 'final' : 'predict';
+      return;
+    }
+    case 'final': {
+      S.stage=['learn'];
+      Object.values(S.iv).forEach(iv=>{
+        if (iv.status!=='accepted'){ S.learn.push({i:iv.i, key:iv.key, type:iv.type, skipped:true}); return; }
+        const m=S.done.find(x=>x.i===iv.i).m, ok=resolved(iv.type, m), ab=S.est[iv.type][iv.key];
+        const before=ab[0]/(ab[0]+ab[1]), n0=ab[0]+ab[1];
+        if (ok) ab[0]++; else ab[1]++;
+        const after=ab[0]/(ab[0]+ab[1]);
+        S.learn.push({i:iv.i, key:iv.key, type:iv.type, ok, before, after, n0, n1:n0+1});
+        addLog(S,'model','learn.update','تحديث فعالية «'+IV[iv.key].ar+'»: '+before.toFixed(3)+' ← '+after.toFixed(3));
+      });
+      S.phase='done';
+      S.status='اكتملت الرحلة. راجع المقارنة، ودقة التنبؤ، وما نجح وما لم ينجح في قسم التقييم.';
+      return;
+    }
+  }
+}
+function respond(S, ok){
+  if (S.phase!=='await') return;
+  const iv=S.iv[S.i];
+  iv.status = ok ? 'accepted' : 'declined';
+  const who = iv.actor==='employee' ? 'الموظف المختص' : 'المستفيد';
+  addLog(S,'audit', ok ? 'audit.approve' : 'audit.decline', 'المستوى '+iv.level+' · '+who+' · '+(ok ? 'موافقة على' : 'رفض')+' «'+IV[iv.key].ar+'»');
+  S.phase='execute'; S.statusWait=false;
+  S.status = ok ? ('سُجّلت موافقة '+who+'. يُنفَّذ «'+IV[iv.key].ar+'» في الخطوة التالية.') : ('سُجّل رفض '+who+'. تكمل الخطوة بالمسار المعتاد دون تدخل.');
+}
+function predEvalRows(S){
+  const P=PERSONAS[S.pk], rows=[];
+  Object.values(S.preds).sort((a,b)=>a.i-b.i).forEach(pr=>{
+    const d=S.done.find(x=>x.i===pr.i); if(!d) return;
+    const iv=S.iv[pr.i], intervened = iv && iv.status==='accepted';
+    const om = intervened ? P.steps[STEPS[pr.i].id][variantFor(S,pr.i,true)] : d.m;
+    const fr=friction(om), flag=pr.p>=THRESH;
+    rows.push({i:pr.i, p:pr.p, flag, fr, ref:intervened, verdict: flag&&fr ? 'hit' : !flag&&!fr ? 'tn' : flag ? 'fa' : 'miss'});
+  });
+  return rows;
+}
+/*ENGINE-END*/
+
+/*TRIAL-START*/
+const TRIAL_GROUPS = [
+  {k:'A', ar:'الخدمة التقليدية',  sub:'الخدمة كما هي اليوم'},
+  {k:'B', ar:'بوابة موحدة',        sub:'تجمع الخدمات، دون تنبؤ'},
+  {k:'C', ar:'مساعد ذكاء اصطناعي', sub:'تفاعلي: يجيب عند السؤال'},
+  {k:'D', ar:'GOVX',               sub:'قياس وتنبؤ ومساعدة استباقية'},
+];
+// a = assumed mean for group A; B, C = assumed relative reduction; target = GOVX target from the idea deck
+const TRIAL_METRICS = {
+  time:    {ar:'زمن الإنجاز',          unit:'دقيقة',      a:42,  sd:11,  B:0.10, C:0.12, target:0.30, min:5, int:false, dec:1},
+  repeated:{ar:'تكرار إدخال البيانات', unit:'حقل',        a:14,  sd:4.5, B:0.20, C:0.05, target:0.50, min:0, int:true,  dec:1},
+  errors:  {ar:'أخطاء المستفيد',       unit:'خطأ',        a:3.2, sd:1.8, B:0.05, C:0.20, target:0.35, min:0, int:true,  dec:2},
+  effort:  {ar:'الجهد المُدرَك',        unit:'درجة من 7',  a:4.4, sd:1.3, B:0.10, C:0.15, target:0.30, min:1, max:7, int:true, dec:2},
+};
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function gauss(r){ let u=0; while(u===0) u=r(); const v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function groupMeans(metric, effD){ const M=TRIAL_METRICS[metric]; return {A:M.a, B:M.a*(1-M.B), C:M.a*(1-M.C), D:M.a*(1-effD)}; }
+function drawVal(M, mu, r){ let v=mu+M.sd*gauss(r); if (M.int) v=Math.round(v); if (v<M.min) v=M.min; if (M.max!=null && v>M.max) v=M.max; return v; }
+// equal allocation, shuffled order = random assignment
+function simulate(metric, effD, n, seed){
+  const M=TRIAL_METRICS[metric], mu=groupMeans(metric, effD), r=mulberry32(seed), labels=[];
+  ['A','B','C','D'].forEach(g=>{ for (let j=0;j<n;j++) labels.push(g); });
+  for (let j=labels.length-1;j>0;j--){ const k=Math.floor(r()*(j+1)); const t=labels[j]; labels[j]=labels[k]; labels[k]=t; }
+  return labels.map((g,j)=>({id:j+1, g, v:drawVal(M, mu[g], r), jit:r()}));
+}
+// two-sided 95% t quantile (Cornish-Fisher expansion)
+function tq(df){ const z=1.959964, z3=z**3, z5=z**5, z7=z**7; return z+(z3+z)/(4*df)+(5*z5+16*z3+3*z)/(96*df*df)+(3*z7+19*z5+17*z3-15*z)/(384*df**3); }
+function desc(xs){
+  const n=xs.length, m=xs.reduce((a,b)=>a+b,0)/n, sd=Math.sqrt(xs.reduce((a,b)=>a+(b-m)**2,0)/(n-1)), h=tq(n-1)*sd/Math.sqrt(n);
+  return {n, m, sd, lo:m-h, hi:m+h};
+}
+// y minus x: Welch CI for the mean difference, Hedges' g with approximate CI
+function compare(x, y){
+  const a=desc(x), b=desc(y), d=b.m-a.m, va=a.sd**2/a.n, vb=b.sd**2/b.n, se=Math.sqrt(va+vb);
+  const df = (va+vb)>0 ? (va+vb)**2/((va*va)/(a.n-1)+(vb*vb)/(b.n-1)) : a.n+b.n-2;
+  const h=tq(Math.max(df,1))*se;
+  const sp=Math.sqrt(((a.n-1)*a.sd**2+(b.n-1)*b.sd**2)/(a.n+b.n-2));
+  const J=1-3/(4*(a.n+b.n)-9), g = sp>0 ? J*d/sp : 0;
+  const seg=Math.sqrt((a.n+b.n)/(a.n*b.n)+g*g/(2*(a.n+b.n)));
+  return {d, lo:d-h, hi:d+h, df, base:a.m, rel:d/a.m, relLo:(d-h)/a.m, relHi:(d+h)/a.m, g, gLo:g-1.96*seg, gHi:g+1.96*seg};
+}
+// share of repeated trials where D shows a reduction whose whole 95% CI is below zero
+function power(metric, effD, n, reps, seed){
+  const M=TRIAL_METRICS[metric], mu=groupMeans(metric, effD), r=mulberry32(seed), rels=[];
+  let hitA=0, hitC=0;
+  for (let k=0;k<reps;k++){
+    const A=[], C=[], D=[];
+    for (let j=0;j<n;j++){ A.push(drawVal(M,mu.A,r)); C.push(drawVal(M,mu.C,r)); D.push(drawVal(M,mu.D,r)); }
+    const ca=compare(A,D), cc=compare(C,D);
+    if (ca.hi<0) hitA++;
+    if (cc.hi<0) hitC++;
+    rels.push(ca.rel);
+  }
+  rels.sort((a,b)=>a-b);
+  return {pA:hitA/reps, pC:hitC/reps, relLo:rels[Math.floor(reps*0.025)], relHi:rels[Math.floor(reps*0.975)]};
+}
+/*TRIAL-END*/
+
+/* ---------- view ---------- */
+const $ = s => document.querySelector(s);
+const num = x => '<span class="num">'+x+'</span>';
+const STAGES = [['observe','الرصد','Observe'],['measure','القياس','Measure'],['predict','التنبؤ','Predict'],['intervene','التدخل','Intervene'],['evaluate','التقييم','Evaluate'],['learn','التعلم','Learn']];
+const KIND = {event:'حدث', model:'نموذج', policy:'سياسة', audit:'تدقيق'};
+const FLAG = {pre:'من السجلات', api:'عبر ربط رسمي', emp:'اعتمدها الموظف', file:'من الملف'};
+const IV_COPY = {
+  's3.prefill': {ask:'لدى الجهات اسمك وجوالك وعنوانك الوطني المحدّث. هل توافق على أن يعبّئها GOVX لك؟ تستطيع تعديل أي حقل قبل المتابعة.', yes:'موافق، عبّئها', no:'سأدخلها بنفسي', done:'عُبّئت 8 حقول من السجلات، وأكّدتَ رقم الجوال.'},
+  's4.automate':{ask:'تتطلب هذه الخطوة إفادة من الجهة (ب). يمكن جلبها مباشرة عبر ربط رسمي بدل انتقالك إلى منصتها. هل توافق؟', yes:'موافق، اجلبها', no:'سأحضرها بنفسي', done:'جُلبت الإفادة من الجهة (ب) دون مغادرة الخدمة.'},
+  's3.assist':  {auto:'فعّل GOVX وضع الإرشاد لهذه الخطوة: شرح مختصر لكل حقل، وتحقق فوري قبل الانتقال.', done:'أكملتَ الخطوة في وضع الإرشاد دون أخطاء.'},
+  's4.escalate':{pending:'جهّز GOVX طلبك لموظف مختص ليراجع استخدام صورتك من التجديد السابق بدل رفع صورة جديدة. سيظهر القرار هنا.', done:'اعتمد الموظف صورة التجديد السابق، فلم تحتج إلى رفع صورة.', console:'ملف جاهز: بيانات الطلب، وسجل التعثر في الخطوات السابقة، وصورة التجديد السابق مع نتيجة مطابقتها للمواصفات. القرار لك.'},
+};
+function ivCopy(i,key){
+  const c=IV_COPY[STEPS[i].id+'.'+key]||{};
+  return Object.assign({ask:'يقترح GOVX «'+IV[key].ar+'» لهذه الخطوة. هل توافق؟', yes:'موافق', no:'لا، شكرًا', auto:'فعّل GOVX «'+IV[key].ar+'» لهذه الخطوة.', pending:'بانتظار اعتماد الموظف المختص.', done:'طُبّق «'+IV[key].ar+'» في هذه الخطوة.', console:'ملف المعاملة جاهز للمراجعة.'}, c);
+}
+function mmss(min){ const s=Math.round(min*60); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+function latest(obj){ const ks=Object.keys(obj).map(Number).sort((a,b)=>b-a); return ks.length ? obj[ks[0]] : null; }
+function band(sc){ return sc<30 ? ['low','منخفض'] : sc<55 ? ['mid','متوسط'] : ['high','مرتفع']; }
+function signed(v){ return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2); }
+
+let S, timer=null;
+
+function renderStages(){
+  $('#stages').innerHTML = STAGES.map((s,j)=>'<li class="stage '+(S.stage.includes(s[0])?'on':'')+'" data-s="'+s[0]+'"><span class="n">'+(j+1)+'</span><b>'+s[1]+'</b><small dir="ltr">'+s[2]+'</small></li>').join('');
+  const map={pMeasure:'measure',pPredict:'predict',pIntervene:'intervene',pObserve:'observe',pEval:'evaluate',pLearn:'learn'};
+  Object.entries(map).forEach(([id,st])=>$('#'+id).classList.toggle('on', S.stage.includes(st)));
+}
+function renderPersonas(){
+  $('#personas').innerHTML = Object.entries(PERSONAS).map(([k,P])=>'<button type="button" class="persona" role="radio" aria-checked="'+(k===S.pk)+'" data-persona="'+k+'"><span><span class="pn">'+P.name+'</span><span class="pr">'+P.role+'</span></span><span class="traits">'+P.traits.map(t=>'<span>'+t+'</span>').join('')+'</span></button>').join('');
+}
+function nextLabel(){
+  const n = S.i<STEPS.length ? '«'+STEPS[S.i].name+'»' : '';
+  switch(S.phase){
+    case 'predict': return S.i===0 ? 'ابدأ الرحلة' : 'تنبّأ قبل '+n;
+    case 'decide': return 'اختر التدخل المناسب';
+    case 'execute': return 'نفّذ '+n;
+    case 'evaluate': return 'قِس أثر التدخل';
+    case 'final': return 'حدّث تقديرات الفعالية';
+    case 'await': return 'بانتظار القرار';
+    default: return 'اكتملت الرحلة';
+  }
+}
+function renderControls(){
+  const b=$('#btnNext'); b.textContent=nextLabel(); b.disabled = S.phase==='await' || S.phase==='done';
+  $('#btnPlay').textContent = timer ? 'إيقاف التشغيل' : 'تشغيل تلقائي';
+  $('#btnPlay').disabled = S.phase==='done';
+  const st=$('#status');
+  st.textContent = S.status || 'اضغط «ابدأ الرحلة» لتتقدم خطوة بخطوة، أو «تشغيل تلقائي».';
+  st.classList.toggle('wait', S.phase==='await');
+}
+function renderJourney(){
+  const P=PERSONAS[S.pk];
+  $('#jlist').innerHTML = STEPS.map((s,i)=>{
+    const d=S.done.find(x=>x.i===i), pr=S.preds[i], iv=S.iv[i];
+    const cur = !d && i===S.i && S.phase!=='done';
+    const st = d ? 'done' : cur ? 'current' : 'next';
+    let meta='';
+    if (pr) meta+='<span class="tag tag-p '+(pr.p>=THRESH?'hi':'')+'">احتمال التعثر '+num(fmt2(pr.p))+'</span>';
+    if (iv) meta+='<span class="tag tag-iv '+iv.status+'">'+IV[iv.key].ar+' · مستوى '+iv.level+'</span>';
+    let bars='';
+    if (d){
+      const sb=score(P.steps[s.id].base,'step'), sa=score(d.m,'step');
+      bars='<div class="jbars"><div class="jbar"><span>دون تدخل</span><i class="ghost" style="--w:'+sb+'%"></i>'+num(sb)+'</div><div class="jbar"><span>مع GOVX</span><i style="--w:'+sa+'%"></i>'+num(sa)+'</div></div>';
+    }
+    return '<li class="jn is-'+st+'"><span class="jn-dot">'+num(i+1)+'</span><div class="jn-body"><div class="jn-head"><strong>'+s.name+'</strong><span class="jchip">'+(d?'مكتملة':cur?'الحالية':'قادمة')+'</span></div>'+(meta?'<div class="jn-meta">'+meta+'</div>':'')+bars+'</div></li>';
+  }).join('');
+}
+function screenRows(P, i, vk){
+  const up = vk===null, pend='<span class="muted">—</span>';
+  switch(STEPS[i].id){
+    case 's1': return [['رقم الهوية', num(P.id)], ['رمز التحقق', up?pend:num('••••')]];
+    case 's2': return [['صلاحية الوثيقة الحالية', P.expiry], ['نتيجة التحقق', up?pend:'مؤهل للتجديد']];
+    case 's3': { const f = vk==='prefill' ? 'pre' : null;
+      return [['الاسم الكامل', up?pend:P.full, f], ['رقم الجوال', up?pend:num(P.phone)], ['العنوان الوطني (افتراضي)', up?pend:num(P.addr), f], ['البريد الإلكتروني', up?pend:(P.mail==='—'?'—':num(P.mail)), P.mail==='—'?null:f]]; }
+    case 's4': {
+      const photo = up ? [pend] : vk==='escalate' ? ['صورة التجديد السابق','emp'] : ['رُفعت'];
+      const doc = P.docOnFile ? ['سارية ومحفوظة في الملف','file'] : up ? [pend] : vk==='automate' ? ['جُلبت من الجهة (ب)','api'] : ['رُفعت بعد زيارة منصة الجهة (ب)'];
+      return [['صورة شخصية حديثة', photo[0], photo[1]], ['إفادة من الجهة (ب)', doc[0], doc[1]]]; }
+    case 's5': return [['رسوم التجديد', num('100')+' ريال (افتراضية)'], ['حالة السداد', up?pend:'تم السداد']];
+    case 's6': return [['ملخص الطلب', up?pend:'روجع وأُرسل'], ['الإقرار بصحة البيانات', up?pend:'تم']];
+    case 's7': return [['رقم الوثيقة', up?pend:num('GX-26-'+P.docNo)], ['الحالة', up?pend:'صدرت الوثيقة الجديدة']];
+  }
+  return [];
+}
+function govxBox(text, btns, label){
+  return '<div class="govx-box"><div class="gx-h"><b dir="ltr">GOVX</b>'+label+'</div><p>'+text+'</p>'+(btns?'<div class="btns">'+btns+'</div>':'')+'</div>';
+}
+function renderService(){
+  const P=PERSONAS[S.pk], v=S.view, s=STEPS[v.i], isDone=v.mode==='done';
+  const d = isDone ? S.done.find(x=>x.i===v.i) : null, m = d ? d.m : null, iv=S.iv[v.i];
+  const dots = STEPS.map((x,j)=>'<span class="'+(S.done.some(y=>y.i===j)?'ok ':'')+(j===v.i?'on':'')+'"></span>').join('');
+  const rows = screenRows(P, v.i, d ? d.vk : null).map(r=>'<div class="frow"><span class="flab">'+r[0]+'</span><span class="fval">'+r[1]+(r[2]?'<em class="fflag">'+FLAG[r[2]]+'</em>':'')+'</span></div>').join('');
+  let banner='';
+  if (iv){
+    const c=ivCopy(v.i, iv.key);
+    const declTxt = iv.actor==='employee' ? 'لم يعتمد الموظف التنفيذ، فتكمل الخطوة بالمسار المعتاد.' : 'اخترتَ المتابعة بنفسك، فتكمل الخطوة بالمسار المعتاد.';
+    if (iv.status==='declined') banner='<div class="decl">'+declTxt+'</div>';
+    else if (!isDone){
+      if (iv.status==='pending' && iv.level===2) banner=govxBox(c.ask, '<button type="button" class="btn btn-primary" data-act="yes">'+c.yes+'</button><button type="button" class="btn btn-ghost" data-act="no">'+c.no+'</button>', 'المستوى 2 · يلزم موافقتك');
+      else if (iv.status==='pending' && iv.level===3) banner=govxBox(c.pending, '', 'المستوى 3 · بانتظار اعتماد الموظف');
+      else if (iv.status==='accepted') banner=govxBox(iv.level===1 ? c.auto : iv.level===3 ? 'اعتمد الموظف المختص التنفيذ.' : 'سُجّلت موافقتك.', '', 'المستوى '+iv.level);
+    } else if (iv.status==='accepted') banner=govxBox(c.done, '', 'ما فعله GOVX في هذه الخطوة');
+  }
+  let errs='', notes='';
+  if (m){
+    if (m.n.errs) errs='<div class="perr">'+m.n.errs.map(e=>'<p>'+e+'</p>').join('')+'</div>';
+    const ns=[];
+    if (m.n.handoff) ns.push(m.n.handoff[0]+'، ثم '+m.n.handoff[1]+'.');
+    if (m.hp) ns.push(m.n.help+'.');
+    if (m.wt>=5) ns.push((m.n.wait||'انتظار')+': '+m.wt+' د.');
+    if (ns.length) notes='<div class="pnote">'+ns.map(x=>'<p>'+x+'</p>').join('')+'</div>';
+  }
+  const foot = m ? '<span>الزمن '+num(m.t)+' د</span><span>الأخطاء '+num(m.er)+'</span><span>المستندات المرفوعة '+num(m.dc)+'</span><span>طلبات المساعدة '+num(m.hp)+'</span>'
+                 : '<span>'+(S.phase==='await' ? 'الخطوة متوقفة حتى يُتخذ القرار.' : 'لم تبدأ هذه الخطوة بعد.')+'</span>';
+  $('#phone').innerHTML = '<div class="phone"><div class="ph-bar"><b>بوابة خدمات الجهة (أ)</b><em>خدمة قائمة</em></div><div class="ph-in"><div class="pdots">'+dots+'</div><div class="ph-step">الخطوة '+num(v.i+1)+' من '+num(7)+' · تجديد وثيقة · '+P.name+'</div><h3>'+s.name+'</h3><div class="frows">'+rows+'</div>'+banner+errs+notes+'</div><div class="ph-foot">'+foot+'</div></div>';
+}
+function renderGSFS(){
+  const P=PERSONAS[S.pk];
+  if (!S.done.length){ $('#gsfs').innerHTML='<p class="empty">يُحسب المؤشر بعد اكتمال أول خطوة، لكل خطوة وللرحلة كلها، من ثمانية أنواع من العبء.</p>'; return; }
+  const act=sumM(S.done.map(d=>d.m)), ref=sumM(S.done.map(d=>P.steps[STEPS[d.i].id].base));
+  const sa=score(act,'j'), sb=score(ref,'j'), b=band(sa), bb=band(sb);
+  const fv=(d,v)=> d.effort ? num(v.toFixed(1))+' من 7' : d.unit ? num(v)+' '+d.unit : num(v);
+  const dims = DIMS.map(d=>'<div class="dim"><div class="dim-h"><span>'+d.ar+'</span>'+fv(d,act[d.k])+'</div><div class="dim-bar"><i style="--w:'+(normDim(d,act[d.k],'j')*100).toFixed(1)+'%"></i><b style="--x:'+(normDim(d,ref[d.k],'j')*100).toFixed(1)+'%"></b></div><div class="dim-f"><span class="en" dir="ltr">'+d.en+'</span><span>دون تدخل '+fv(d,ref[d.k])+'</span></div></div>').join('');
+  $('#gsfs').innerHTML = '<div class="gs-top"><div class="gs-big">'+num(sa)+'<small> / 100</small></div><span class="band '+b[0]+'">عبء '+b[1]+'</span><span class="gs-ref">دون تدخل: '+num(sb)+' ('+bb[1]+') · حتى الخطوة '+num(S.done.length)+'</span></div><div class="dims">'+dims+'</div><div class="legend"><span><i></i>مع GOVX</span><span><b></b>المسار نفسه دون تدخل</span><span>أوزان متساوية للأبعاد الثمانية في هذا النموذج</span></div>';
+}
+function renderPrediction(){
+  const pr=latest(S.preds);
+  if (!pr){ $('#pred').innerHTML='<p class="empty">يبدأ التنبؤ قبل الخطوة الثانية، بعد أن تتوفر أحداث من الرحلة.</p>'; return; }
+  const hi=pr.p>=THRESH, terms=pr.terms.slice().sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)), mx=Math.max(0.5,...terms.map(t=>Math.abs(t.v)));
+  const fl = terms.length ? terms.map(t=>'<li class="'+(t.v>0?'up':'down')+'"><span>'+t.ar+'</span><span class="fb"><i style="--w:'+(Math.abs(t.v)/mx*100).toFixed(0)+'%"></i></span>'+num(signed(t.v))+'</li>').join('') : '<li><span class="muted">لا عوامل خطر إضافية.</span></li>';
+  $('#pred').innerHTML = '<div class="pred-h"><span>قبل خطوة</span><strong>'+STEPS[pr.i].name+'</strong></div>'
+    +'<div class="pred-n">'+num(fmt2(pr.p))+'<span class="'+(hi?'hi':'lo')+'">'+(hi?'فوق العتبة: يُطلب تدخل':'تحت العتبة: لا تدخل')+'</span></div>'
+    +'<div><div class="meter"><i style="--w:'+(pr.p*100).toFixed(1)+'%"></i><span class="thr"></span></div><div class="meter-l">'+num('0')+'<span>العتبة '+num('0.50')+'</span>'+num('1')+'</div></div>'
+    +(hi?'<div class="ftype">التعثر المتوقع: <strong>'+FRICTION[pr.type]+'</strong></div>':'')
+    +'<ul class="factors">'+fl+'</ul>'
+    +'<p class="fnote">قاعدة تقدير شفافة بأوزان مفترضة لأغراض العرض، وليست نموذجًا مدرّبًا. الأساس '+num('−2.00')+' تضاف إليه أوزان العوامل: <span class="formula" dir="ltr">p = 1 / (1 + e^−z)</span></p>';
+}
+function renderIntervention(){
+  const iv=latest(S.iv);
+  if (!iv){ $('#iv').innerHTML='<p class="empty">لا تدخل حتى الآن. يتدخل GOVX فقط إذا تجاوز احتمال التعثر '+num('0.50')+'، وضمن مستوى الخطورة المسموح.</p>'; return; }
+  const c=ivCopy(iv.i, iv.key);
+  const stx = iv.status==='pending' ? (iv.level===3?'بانتظار اعتماد الموظف':'بانتظار موافقة المستفيد') : iv.status==='accepted' ? 'نُفّذ' : (iv.actor==='employee'?'رفضه الموظف':'رفضه المستفيد');
+  const opts = iv.opts.map(o=>'<li class="'+(o.k===iv.key?'sel':'')+'"><span>'+IV[o.k].ar+' <small dir="ltr">'+IV[o.k].en+'</small></span><span class="lv lv'+o.level+'">مستوى '+o.level+'</span><span class="est"><i style="--w:'+(o.est*100).toFixed(0)+'%"></i>'+num(fmt2(o.est))+'</span></li>').join('');
+  let consoleHtml='';
+  if (iv.status==='pending' && iv.level===3) consoleHtml='<div class="console"><div class="console-h">شاشة الموظف المختص</div><p>'+c.console+'</p><div class="btns"><button type="button" class="btn btn-primary" data-act="yes">اعتماد التنفيذ</button><button type="button" class="btn btn-ghost" data-act="no">رفض وإعادته للمستفيد</button></div></div>';
+  let ev='';
+  const e=S.evals[iv.i];
+  if (e) ev='<div class="evalbox"><b>أثر التدخل في «'+STEPS[iv.i].name+'» مقابل المسار نفسه دون تدخل</b><span>الزمن '+num(e.cf.t)+' ← '+num(e.act.t)+' د · عبء الخطوة '+num(score(e.cf,'step'))+' ← '+num(score(e.act,'step'))+'</span><span>'+(e.resolved?'عالج التعثر المتوقع: '+FRICTION[iv.type]+'.':'لم يعالج التعثر المتوقع.')+'</span></div>';
+  $('#iv').innerHTML = '<div class="iv-h"><strong>'+IV[iv.key].ar+'</strong><small dir="ltr">'+IV[iv.key].en+'</small><span class="lv lv'+iv.level+'">المستوى '+iv.level+'</span><span class="st st-'+iv.status+'">'+stx+'</span></div>'
+    +'<p class="iv-rule">قبل خطوة «'+STEPS[iv.i].name+'» · '+LEVELS[iv.level]+'.</p>'
+    +'<div><p class="opts-cap">البدائل الممكنة لـ«'+FRICTION[iv.type]+'» مرتبة بالفعالية المقدّرة من رحلات سابقة (اصطناعية):</p><ul class="opts">'+opts+'</ul></div>'
+    +consoleHtml+ev;
+}
+function renderLog(){
+  $('#logCount').textContent = S.log.length;
+  $('#log').innerHTML = S.log.length ? S.log.slice().reverse().map(e=>'<li class="lg lg-'+e.kind+'"><span class="lg-t">'+num(mmss(e.t))+'</span><span class="lg-k">'+KIND[e.kind]+'</span><span class="lg-x">'+e.text+'</span><span class="lg-c" dir="ltr">'+e.code+'</span></li>').join('') : '<li class="empty">لا أحداث بعد. يبدأ التسجيل مع أول خطوة.</li>';
+}
+function renderCompare(){
+  const P=PERSONAS[S.pk], n=S.done.length;
+  $('#cmpCap').textContent = !n ? 'تظهر المقارنة بعد اكتمال أول خطوة.' : n<7 ? 'حتى الخطوة '+n+' من 7. الأرقام اصطناعية وتوضّح طريقة القياس فقط.' : 'الرحلة كاملة. الأرقام اصطناعية وتوضّح طريقة القياس فقط.';
+  if (!n){ $('#cmp').innerHTML='<p class="empty">لا خطوات مكتملة بعد.</p>'; return; }
+  const act=sumM(S.done.map(d=>d.m)), ref=sumM(S.done.map(d=>P.steps[STEPS[d.i].id].base));
+  const rows=[{k:'t',ar:'زمن الإنجاز',unit:'د'}].concat(DIMS);
+  const cell=(a,b,eff)=>{ const diff=a-b; if (Math.abs(diff)<0.05) return '<span class="d same">بلا فرق</span>'; const pct=b?Math.round(diff/b*100):0; return '<span class="d '+(diff<0?'good':'bad')+'">'+num((diff<0?'−':'+')+(eff?Math.abs(diff).toFixed(1):Math.abs(diff))+(b?' ('+(diff<0?'−':'+')+Math.abs(pct)+'%)':''))+'</span>'; };
+  const fv=(r,v)=> r.effort ? num(v.toFixed(1)) : num(v);
+  const body = rows.map(r=>'<tr><td>'+r.ar+(r.unit?' ('+r.unit+')':'')+(r.effort?' (من 7)':'')+'</td><td>'+fv(r,ref[r.k])+'</td><td>'+fv(r,act[r.k])+'</td><td>'+cell(act[r.k],ref[r.k],r.effort)+'</td></tr>').join('');
+  const sa=score(act,'j'), sb=score(ref,'j');
+  $('#cmp').innerHTML = '<div class="tbl-wrap"><table><thead><tr><th>المؤشر</th><th>دون تدخل</th><th>مع GOVX</th><th>الفرق</th></tr></thead><tbody>'+body+'<tr class="total"><td>مؤشر العبء GSFS (من 100)</td><td>'+num(sb)+'</td><td>'+num(sa)+'</td><td>'+cell(sa,sb)+'</td></tr></tbody></table></div><p class="tcap">المقارنة هنا مع المسار نفسه دون تدخل فقط (المجموعة A). المقارنة مع البوابة الموحدة والمساعد الذكي (المجموعتان B وC) تجدها في محاكاة التجربة المضبوطة أدناه.</p>';
+}
+function renderPredEval(){
+  const rows=predEvalRows(S);
+  if (!rows.length){ $('#peval').innerHTML='<p class="empty">يُقيَّم كل تنبؤ بعد اكتمال خطوته: هل وقع تعثر لو لم يتدخل GOVX؟</p>'; return; }
+  const V={hit:['ok','صحيح: تعثر متوقع'], tn:['ok','صحيح: لا تعثر'], fa:['no','إنذار زائد'], miss:['no','تعثر لم يُتنبأ به']};
+  $('#peval').innerHTML = '<div class="tbl-wrap"><table><thead><tr><th>الخطوة</th><th>الاحتمال</th><th>القرار</th><th>دون تدخل</th><th>الحكم</th></tr></thead><tbody>'
+    + rows.map(r=>'<tr><td>'+STEPS[r.i].name+'</td><td>'+num(fmt2(r.p))+'</td><td>'+(r.flag?'تدخل':'لا تدخل')+'</td><td>'+(r.fr?'تعثر':'لا تعثر')+(r.ref?' <span class="muted">(مسار مرجعي)</span>':'')+'</td><td><span class="v '+V[r.verdict][0]+'">'+V[r.verdict][1]+'</span></td></tr>').join('')
+    + '</tbody></table></div><p class="tcap">التعثر هنا: خطأ، أو تحويل إلى جهة أخرى، أو طلب مساعدة، أو انتظار 10 دقائق فأكثر. للخطوات التي تدخّل فيها GOVX يُقارن التنبؤ بالمسار المرجعي دون تدخل. لا نحسب دقة إجمالية من حالات مكتوبة مسبقًا.</p>';
+}
+function diffParts(cf,m){
+  const L=[['t','الزمن','د'],['ho','التحويل بين الجهات'],['er','الأخطاء'],['rp','تكرار البيانات'],['dc','المستندات المرفوعة'],['hp','طلبات المساعدة'],['wt','الانتظار','د']];
+  return L.filter(x=>m[x[0]]<cf[x[0]]).slice(0,3).map(x=>x[1]+' '+num(cf[x[0]])+' ← '+num(m[x[0]])+(x[2]?' '+x[2]:''));
+}
+function renderOutcome(){
+  if (S.phase!=='done'){ $('#outcome').innerHTML='<p class="empty">يظهر هنا بعد اكتمال الرحلة: التدخلات التي نجحت، وما بقي من تعثر، وأخطاء التنبؤ، وتحديث تقديرات الفعالية.</p>'; return; }
+  const P=PERSONAS[S.pk], worked=[], didnt=[];
+  Object.values(S.iv).sort((a,b)=>a.i-b.i).forEach(iv=>{
+    const s=STEPS[iv.i];
+    if (iv.status==='accepted'){
+      const m=S.done.find(x=>x.i===iv.i).m, cf=P.steps[s.id][variantFor(S,iv.i,true)];
+      if (resolved(iv.type,m)) worked.push('«'+IV[iv.key].ar+'» في «'+s.name+'»: '+diffParts(cf,m).join('، ')+'.');
+      else didnt.push('«'+IV[iv.key].ar+'» في «'+s.name+'» لم يعالج '+FRICTION[iv.type]+'.');
+    } else didnt.push(iv.actor==='employee' ? 'لم يعتمد الموظف «'+IV[iv.key].ar+'» في «'+s.name+'»، فأكملت الخطوة بالمسار المعتاد.' : 'رفض المستفيد «'+IV[iv.key].ar+'» في «'+s.name+'»، فأكملت الخطوة بالمسار المعتاد.');
+  });
+  S.done.forEach(d=>{
+    if (!friction(d.m)) return;
+    const bits=(d.m.n.errs||[]).slice();
+    if (d.m.hp) bits.push(d.m.n.help||'طلب مساعدة');
+    if (d.m.ho) bits.push('تحويل إلى جهة أخرى');
+    if (d.m.wt>=10) bits.push('انتظار '+d.m.wt+' د');
+    didnt.push('بقي تعثر في «'+STEPS[d.i].name+'»: '+bits.join('؛ ')+'.');
+  });
+  predEvalRows(S).forEach(r=>{
+    if (r.verdict==='miss') didnt.push('لم تتنبأ القاعدة بتعثر «'+STEPS[r.i].name+'»؛ كان الاحتمال '+num(fmt2(r.p))+' تحت العتبة.');
+    if (r.verdict==='fa') didnt.push('إنذار زائد قبل «'+STEPS[r.i].name+'»: الاحتمال '+num(fmt2(r.p))+' ولم يقع تعثر.');
+  });
+  const act=sumM(S.done.map(d=>d.m));
+  if (act.rp>=8) didnt.push('بقي '+fieldsWord(act.rp)+' يُعاد إدخالها رغم وجودها لدى الجهات. لا يلتقطها التنبؤ لأنها لا تسبب تعثرًا، لكنها ظاهرة في مؤشر GSFS، ويمكن للجهة معالجتها بتحسين الخدمة نفسها.');
+  if (!Object.keys(S.iv).length) worked.push('لم يتدخل GOVX في هذه الرحلة لأن كل الاحتمالات بقيت تحت العتبة؛ اكتفى بالرصد والقياس دون أن يقاطع المستفيد.');
+  const learn = S.learn.length ? '<div class="learn"><b>التعلم: تحديث فعالية التدخلات بعد هذه الرحلة</b>'+S.learn.map(l=>l.skipped ? '<span>«'+IV[l.key].ar+'»: لا تحديث، لأن التدخل لم يُنفَّذ.</span>' : '<span>«'+IV[l.key].ar+'» لـ«'+FRICTION[l.type]+'»: '+num(l.before.toFixed(3))+' ← '+num(l.after.toFixed(3))+' · عدد الرحلات '+num(l.n0)+' ← '+num(l.n1)+' · '+(l.ok?'نجاح':'إخفاق')+'</span>').join('')+'</div>' : '';
+  $('#outcome').innerHTML = '<div class="oc"><div><h3>ما نجح</h3>'+(worked.length?'<ul class="w">'+worked.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p class="empty">لا شيء في هذه الرحلة.</p>')+'</div><div><h3>ما لم ينجح أو بقي دون حل</h3>'+(didnt.length?'<ul class="x">'+didnt.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p class="empty">لا شيء في هذه الرحلة.</p>')+'</div>'+learn+'</div>';
+}
+function renderCriteria(){
+  const C=[
+    ['تسجيل جميع أحداث الرحلة التجريبية', S.log.some(e=>e.kind==='event'), 'سجل الأحداث والتدقيق في طبقة GOVX'],
+    ['حساب وعرض مؤشرات العبء الثمانية', S.done.length>0, 'لكل خطوة وللرحلة كلها'],
+    ['تنبؤ قابل للتقييم بنقطة التعثر', predEvalRows(S).length>0, 'جدول «هل أصاب التنبؤ؟»'],
+    ['تدخل استباقي وفق مستوى الخطورة', Object.keys(S.iv).length>0, 'لا يتحقق مع نورة: لا تدخل لأن الاحتمالات منخفضة'],
+    ['توثيق الموافقات والقرارات وسجلات التدقيق', S.log.some(e=>e.kind==='audit'), 'كل قرار يُسجَّل بالمستوى والجهة المقرِّرة'],
+    ['مقارنة رحلة GOVX بالمسار المرجعي', S.phase==='done', 'مع المسار دون تدخل؛ بقية المسارات في محاكاة التجربة المضبوطة أدناه'],
+    ['عرض المؤشرات دون اختلاق نتائج', true, 'كل رقم في الصفحة اصطناعي وموسوم بذلك'],
+    ['توضيح ما نجح وما لم ينجح', S.phase==='done', 'يظهر بعد اكتمال الرحلة'],
+  ];
+  $('#crit').innerHTML = C.map((c,j)=>'<li class="'+(c[1]?'ok':'')+'"><span class="ck">'+(c[1]?'✓':(j+1))+'</span><span>'+c[0]+'<small>'+c[2]+'</small></span></li>').join('');
+}
+/* ---------- controlled trial view ---------- */
+const GCLS = {A:'gA', B:'gB', C:'gC', D:'gD'};
+let TS = {metric:'time', eff:TRIAL_METRICS.time.target, n:12, seed:1095}, POW = {key:'', v:null};
+const sgn = (v,dec)=> (v<0?'−':v>0?'+':'')+Math.abs(v).toFixed(dec);
+const fpc = v=>{ const r=Math.round(v*100); return (r<0?'−':r>0?'+':'')+Math.abs(r)+'%'; };
+function niceTicks(lo, hi, count){
+  const raw=(hi-lo)/count, p=Math.pow(10, Math.floor(Math.log10(raw))), f=raw/p, step=(f<1.5?1:f<3?2:f<7?5:10)*p, out=[];
+  for (let v=Math.ceil(lo/step)*step; v<=hi+1e-9; v+=step) out.push(+v.toFixed(6));
+  return out;
+}
+function gchip(k){ return '<b class="gk '+GCLS[k]+'">'+k+'</b>'; }
+function renderTrial(){
+  const M=TRIAL_METRICS[TS.metric], N=TS.n*4, dec=M.dec;
+  $('#tMetric').innerHTML = Object.entries(TRIAL_METRICS).map(([k,m])=>'<button type="button" role="radio" aria-checked="'+(k===TS.metric)+'" data-tmetric="'+k+'">'+m.ar+'</button>').join('');
+  $('#tN').innerHTML = [12,30].map(n=>'<button type="button" role="radio" aria-checked="'+(n===TS.n)+'" data-tn="'+n+'">'+num(n*4)+' مشاركًا'+(n===12?' (الخطة)':'')+'</button>').join('');
+  $('#tEff').value = Math.round(TS.eff*100);
+  $('#tEffLab').innerHTML = 'الأثر المفترض لطبقة <bdi>GOVX</bdi> على «'+M.ar+'»: انخفاض '+num(Math.round(TS.eff*100)+'%');
+  $('#tEffNote').innerHTML = 'المستهدف في عرض الفكرة: انخفاض '+num(Math.round(M.target*100)+'%');
+  $('#tSeed').textContent = TS.seed;
+
+  const data=simulate(TS.metric, TS.eff, TS.n, TS.seed), by={A:[],B:[],C:[],D:[]};
+  data.forEach(p=>by[p.g].push(p.v));
+  const st={}; Object.keys(by).forEach(g=>st[g]=desc(by[g]));
+
+  $('#tRand').innerHTML = data.map(p=>'<span class="'+GCLS[p.g]+'" title="المشارك '+p.id+' ← المجموعة '+p.g+'">'+p.g+'</span>').join('');
+
+  let lo=Math.min(...data.map(p=>p.v), ...Object.values(st).map(s=>s.lo)), hi=Math.max(...data.map(p=>p.v), ...Object.values(st).map(s=>s.hi));
+  const pad=(hi-lo)*0.06||1; lo-=pad; hi+=pad;
+  const X=v=>(v-lo)/(hi-lo)*100;
+  const rows = TRIAL_GROUPS.map(G=>{
+    const s=st[G.k];
+    const dots=data.filter(p=>p.g===G.k).map(p=>'<i class="'+GCLS[G.k]+'" style="left:'+X(p.v).toFixed(2)+'%;top:'+(16+p.jit*68).toFixed(1)+'%"></i>').join('');
+    return '<div class="dp-row"><div class="dp-track">'+dots+'<span class="dp-ci" style="left:'+X(s.lo).toFixed(2)+'%;width:'+(X(s.hi)-X(s.lo)).toFixed(2)+'%"></span><span class="dp-mean" style="left:'+X(s.m).toFixed(2)+'%"></span></div>'
+      +'<div class="dp-lab" dir="rtl"><span>'+gchip(G.k)+' <bdi>'+G.ar+'</bdi></span><small>المتوسط '+num(s.m.toFixed(dec))+' · فترة الثقة '+num('['+s.lo.toFixed(dec)+', '+s.hi.toFixed(dec)+']')+'</small></div></div>';
+  }).join('');
+  const ticks=niceTicks(lo,hi,6).map(t=>'<span style="left:'+X(t).toFixed(2)+'%">'+t+'</span>').join('');
+  $('#tPlot').innerHTML = '<div class="dp" dir="ltr">'+rows+'<div class="dp-axis">'+ticks+'</div></div><p class="tcap">كل نقطة مشارك. الخط العمودي متوسط المجموعة، والشريط الأسود فترة الثقة 95% للمتوسط. الوحدة: '+M.unit+'، والقيم الأقل أفضل.</p>';
+
+  const mu=groupMeans(TS.metric, TS.eff), src={A:'خط أساس افتراضي', B:'افتراض للعرض', C:'افتراض للعرض', D:'من شريط التمرير'};
+  $('#tAssume').innerHTML = '<div class="tbl-wrap"><table><thead><tr><th>المجموعة</th><th>المتوسط المفترض</th><th>عن A</th><th>المصدر</th></tr></thead><tbody>'
+    + TRIAL_GROUPS.map(G=>'<tr><td>'+gchip(G.k)+' <bdi>'+G.ar+'</bdi><small class="blk">'+G.sub+'</small></td><td>'+num(mu[G.k].toFixed(dec))+'</td><td>'+(G.k==='A'?'—':num(fpc(mu[G.k]/mu.A-1)))+'</td><td class="muted">'+src[G.k]+'</td></tr>').join('')
+    + '</tbody></table></div><p class="tcap">انحراف معياري ثابت '+num(M.sd)+' في كل المجموعات'+(M.int?'، والقيم أعداد صحيحة لا تقل عن '+num(M.min):'')+'. '+num(TS.n)+' مشاركًا في كل مجموعة.</p>';
+
+  const comps=[['B','A','بوابة موحدة مقابل الخدمة التقليدية'],['C','A','مساعد ذكاء اصطناعي مقابل الخدمة التقليدية'],['D','A','GOVX مقابل الخدمة التقليدية'],['D','C','GOVX مقابل المساعد الذكي']].map(([y,x,l])=>({y,x,l,c:compare(by[x],by[y])}));
+  let flo=Math.min(0,...comps.map(r=>r.c.lo)), fhi=Math.max(0,...comps.map(r=>r.c.hi));
+  const fp=(fhi-flo)*0.08||1; flo-=fp; fhi+=fp;
+  const F=v=>(v-flo)/(fhi-flo)*100;
+  const read=c=> c.hi<0 ? '<span class="d good">انخفاض واضح</span>' : c.lo>0 ? '<span class="d bad">ارتفاع واضح</span>' : '<span class="d same">غير حاسم: الفاصل يشمل الصفر</span>';
+  $('#tRes').innerHTML = '<div class="tbl-wrap"><table><thead><tr><th>المقارنة</th><th>الفرق في المتوسط</th><th>التغير النسبي</th><th>حجم الأثر <bdi>g</bdi></th><th>على مقياس واحد</th><th>القراءة</th></tr></thead><tbody>'
+    + comps.map(r=>{ const c=r.c;
+        return '<tr><td>'+gchip(r.y)+' مقابل '+gchip(r.x)+'<small class="blk"><bdi>'+r.l+'</bdi></small></td>'
+          +'<td>'+num(sgn(c.d,dec))+'<small class="blk">'+num('['+sgn(c.lo,dec)+', '+sgn(c.hi,dec)+']')+'</small></td>'
+          +'<td>'+num(fpc(c.rel))+'<small class="blk">'+num('['+fpc(c.relLo)+', '+fpc(c.relHi)+']')+'</small></td>'
+          +'<td>'+num(sgn(c.g,2))+'<small class="blk">'+num('['+sgn(c.gLo,2)+', '+sgn(c.gHi,2)+']')+'</small></td>'
+          +'<td><div class="fo" dir="ltr"><span class="z" style="left:'+F(0).toFixed(2)+'%"></span><span class="ci '+GCLS[r.y]+'" style="left:'+F(c.lo).toFixed(2)+'%;width:'+(F(c.hi)-F(c.lo)).toFixed(2)+'%"></span><span class="pt '+GCLS[r.y]+'" style="left:'+F(c.d).toFixed(2)+'%"></span></div></td>'
+          +'<td>'+read(c)+'</td></tr>'; }).join('')
+    + '</tbody></table></div><p class="tcap">بين القوسين فترة الثقة 95%: للفرق بطريقة <bdi>Welch</bdi>، ولحجم الأثر <bdi>Hedges\' g</bdi> بتقريب طبيعي. في الرسم، الخط الرفيع هو الصفر وما يقع يساره انخفاض. لا تصحيح هنا للمقارنات المتعددة؛ في التجربة الفعلية تُحدَّد المقارنة الرئيسية مسبقًا (<bdi>D</bdi> مقابل <bdi>A</bdi>) ويُصحَّح الباقي.</p>';
+
+  const key=TS.metric+'|'+TS.eff+'|'+TS.n;
+  if (POW.key!==key) POW={key, v:power(TS.metric, TS.eff, TS.n, 1000, 777)};
+  const p=POW.v;
+  const bar=(lab,v)=>'<div class="pw"><div class="pw-h"><span>'+lab+'</span>'+num(Math.round(v*100)+'%')+'</div><div class="pw-bar"><i class="'+(v<0.8?'low':'')+'" style="--w:'+(v*100).toFixed(1)+'%"></i><b title="80%"></b></div></div>';
+  let verdict;
+  if (TS.eff===0) verdict='الأثر المفترض صفر، فكل «انخفاض واضح» يظهر هنا إنذار كاذب. يحدث ذلك في نحو '+num(Math.round(p.pA*100)+'%')+' من التكرارات، وهذا ما تضبطه فترة الثقة 95%.';
+  else if (p.pA>=0.8 && p.pC>=0.8) verdict='بهذه الافتراضات، تكفي '+num(N)+' مشاركًا لرصد أثر GOVX مقابل الخدمة التقليدية ومقابل المساعد الذكي كليهما.';
+  else if (p.pA>=0.8) verdict='تكفي '+num(N)+' مشاركًا لرصد أثر GOVX مقابل الخدمة التقليدية، لكنها لا تكفي للتمييز بثقة بينه وبين المساعد الذكي. هذا الفرق هو ما يثبت قيمة التدخل الاستباقي، ويحتاج عينة أكبر أو مقياسًا أدق.';
+  else if (p.pA>=0.6) verdict='العينة على الحد: ترصد '+num(N)+' مشاركًا أثر GOVX مقابل الخدمة التقليدية في '+num(Math.round(p.pA*100)+'%')+' من التكرارات، أقل من '+num('80%')+' المعتادة. زيادة العينة قليلًا، أو قياس أدق يقلل التباين، يرفعها فوق الحد.';
+  else verdict='بهذه الافتراضات، لا تكفي '+num(N)+' مشاركًا لرصد أثر GOVX بثقة حتى مقابل الخدمة التقليدية. إما أن الأثر المفترض صغير، أو أن العينة تحتاج إلى زيادة.';
+  $('#tPow').innerHTML = '<div class="pow"><p class="fnote">لو أُجريت التجربة 1000 مرة بهذه الافتراضات و'+num(N)+' مشاركًا، فهذه نسبة المرات التي يظهر فيها انخفاض فترة ثقته كلها تحت الصفر. يُستهدف عادة '+num('80%')+' على الأقل (الخط الأسود).</p>'
+    + bar(gchip('D')+' مقابل '+gchip('A')+' · GOVX مقابل الخدمة التقليدية', p.pA)
+    + bar(gchip('D')+' مقابل '+gchip('C')+' · GOVX مقابل المساعد الذكي', p.pC)
+    + '<p class="verdict">'+verdict+'</p>'
+    + '<p class="tcap">تراوح التغير المرصود في مقارنة '+gchip('D')+' مقابل '+gchip('A')+' بين '+num(fpc(p.relLo))+' و'+num(fpc(p.relHi))+' في 95% من التكرارات، مع أن الأثر المفترض '+num(fpc(-TS.eff))+'. الحكم يعتمد على التباين المفترض في جدول الافتراضات؛ قياس التباين الفعلي في تجربة استطلاعية صغيرة يحدد حجم العينة بدقة. وهذه المحاكاة تمثّل الخطأ العشوائي فقط؛ التجربة الفعلية قد تواجه انسحاب مشاركين وتباينًا أكبر.</p></div>';
+}
+
+function render(){ renderStages(); renderPersonas(); renderControls(); renderJourney(); renderService(); renderGSFS(); renderPrediction(); renderIntervention(); renderLog(); renderCompare(); renderPredEval(); renderOutcome(); renderCriteria(); }
+
+function stopPlay(){ if (timer){ clearInterval(timer); timer=null; } }
+function load(pk, fastForward){
+  stopPlay();
+  S=newState(pk);
+  if (fastForward){
+    let g=0;
+    while (!(S.phase==='await' && S.i===3) && S.phase!=='done' && g++<60){ if (S.phase==='await') respond(S,true); else step(S); }
+  }
+  render();
+}
+document.addEventListener('click', e=>{
+  const p=e.target.closest('[data-persona]'); if (p){ load(p.dataset.persona, false); return; }
+  const a=e.target.closest('[data-act]'); if (a){ respond(S, a.dataset.act==='yes'); render(); return; }
+  const tm=e.target.closest('[data-tmetric]'); if (tm){ TS.metric=tm.dataset.tmetric; TS.eff=TRIAL_METRICS[TS.metric].target; renderTrial(); return; }
+  const tn=e.target.closest('[data-tn]'); if (tn){ TS.n=+tn.dataset.tn; renderTrial(); return; }
+  if (e.target.closest('#tReseed')){ TS.seed=1000+Math.floor(Math.random()*9000); renderTrial(); return; }
+});
+$('#tEff').addEventListener('input', e=>{ TS.eff=(+e.target.value)/100; renderTrial(); });
+$('#btnNext').addEventListener('click', ()=>{ step(S); render(); });
+$('#btnReset').addEventListener('click', ()=>load(S.pk, false));
+$('#btnPlay').addEventListener('click', ()=>{
+  if (timer){ stopPlay(); renderControls(); return; }
+  timer=setInterval(()=>{
+    if (S.phase==='done'){ stopPlay(); renderControls(); return; }
+    if (S.phase==='await') return;
+    step(S); render();
+    if (S.phase==='done'){ stopPlay(); renderControls(); }
+  }, 1300);
+  renderControls();
+});
+// open mid-journey: Sara accepted pre-fill at step 3, and GOVX is now asking consent to fetch the certificate at step 4
+load('sara', true);
+renderTrial();
+</script>
